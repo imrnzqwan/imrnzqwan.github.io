@@ -133,7 +133,7 @@ function highlightActiveNav() {
 (function typeName() {
   const el = document.getElementById('typedName');
   if (!el) return;
-  const name = 'Your Name';
+  const name = 'Rangkheng';
   let i = 0;
   const interval = setInterval(() => {
     el.textContent += name[i++];
