@@ -126,6 +126,82 @@ SELECT * FROM users WHERE username='admin' OR '1'='1' --' AND password='...'</co
         </details>
       </article>
 
+      <article class="wu-card" data-cat="web" data-points="200">
+        <div class="wu-card-header">
+          <span class="cat-badge web">Web</span>
+          <span class="wu-points">200 pts</span>
+        </div>
+        <h2 class="wu-card-title">JAuth</h2>
+
+        <!-- Challenge proof screenshot -->
+        <figure class="wu-proof wu-proof--preview">
+          <img src="picoCTF/Web/jAuth/image.png" alt="picoCTF JAuth challenge page" loading="lazy" />
+          <figcaption>picoCTF — JAuth challenge overview (Medium · Web Exploitation)</figcaption>
+        </figure>
+
+        <p class="wu-card-desc">JWT misconfiguration: server accepts <code>alg: none</code> tokens, allowing an attacker to forge an admin JWT with no signature and bypass authorization.</p>
+        <details class="wu-details">
+          <summary>View Solution</summary>
+          <div class="wu-solution">
+            <div class="wu-step">
+              <span class="step-num">01</span>
+              <div>
+                <strong>Log In &amp; Extract the JWT</strong>
+                <p>Log in with the provided credentials. Open DevTools → <em>Application → Cookies</em> and copy the auth cookie — it is a JWT in <code>header.payload.signature</code> format.</p>
+              </div>
+            </div>
+            <div class="wu-step">
+              <span class="step-num">02</span>
+              <div>
+                <strong>Decode the Token</strong>
+                <p>Paste the JWT into <a href="https://jwt.io/" target="_blank" rel="noopener">jwt.io</a>. The payload reveals <code>"role": "user"</code> — the field controlling access.</p>
+              </div>
+            </div>
+            <div class="wu-step">
+              <span class="step-num">03</span>
+              <div>
+                <strong>Forge an <code>alg: none</code> Admin Token</strong>
+                <p>Set the header to <code>"alg": "none"</code> and change <code>"role"</code> to <code>"admin"</code> in the payload. With no algorithm, the signature is empty — the forged token ends with a trailing dot.</p>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-lang">json</span></div>
+              <pre><code>// Header
+{ "typ": "JWT", "alg": "none" }
+
+// Payload (role changed to admin)
+{
+  "auth": "&lt;original_value&gt;",
+  "agent": "&lt;user_agent_string&gt;",
+  "role": "admin",
+  "iat": "&lt;original_timestamp&gt;"
+}
+
+// Forged token format:
+// base64(header).base64(payload).
+//                               ↑ trailing dot = empty signature</code></pre>
+            </div>
+
+            <!-- Proof screenshot: forged token in jwt.io -->
+            <figure class="wu-proof">
+              <img src="picoCTF/Web/jAuth/image 1.png" alt="jwt.io showing forged alg:none admin token" loading="lazy" />
+              <figcaption>jwt.io — forged token with <code>alg: none</code> and <code>role: admin</code> (proof of solve)</figcaption>
+            </figure>
+            <div class="wu-step">
+              <span class="step-num">04</span>
+              <div>
+                <strong>Replace the Cookie &amp; Refresh</strong>
+                <p>Overwrite the cookie in DevTools with the forged token, then refresh. The server skips signature verification and trusts the attacker-controlled <code>role: admin</code> claim — granting admin access.</p>
+              </div>
+            </div>
+            <div class="wu-flag">
+              <span class="flag-label">Flag:</span>
+              <code>picoCTF{succ3ss_@u7h3nt1c@710n_bc6d9041}</code>
+            </div>
+          </div>
+        </details>
+      </article>
+
       <!-- Crypto -->
       <article class="wu-card" data-cat="crypto" data-points="300">
         <div class="wu-card-header">
