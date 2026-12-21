@@ -1,5 +1,7 @@
 /* writeup.js — Filter + card animations */
 
+// Theme is fixed (dark crimson), matching the portfolio.
+
 // ---- Category filter ----
 const filterBtns = document.querySelectorAll('.filter-btn');
 const cards      = document.querySelectorAll('.wu-card');

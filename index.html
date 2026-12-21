@@ -1,662 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberSec Portfolio | Aspiring Security Researcher</title>
-  <meta name="description"
-    content="Cybersecurity student and aspiring security researcher. Explore my CTF writeups, security projects, and penetration testing skills." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Rangkheng | Cybersecurity Portfolio">
+<meta property="og:url" content="https://imrnzqwan.my/">
+<link rel="canonical" href="https://imrnzqwan.my/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Rangkheng | Cybersecurity Student &amp; Security Researcher</title>
+<meta name="description" content="Portfolio of Rangkheng, a cybersecurity student and aspiring security researcher: CTF writeups, security tools and penetration testing skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
+<body id="top">
+<div class="bgfx" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"></i></div>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 0c1 8 3.8 11 12 12-8.2 1-11 4-12 12-1-8-3.8-11-12-12 8.2-1 11-4 12-12z" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 48 12"><path d="M0 6h46M41 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="gh" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" fill="currentColor"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
 
-<body>
-  <!-- Particle Canvas -->
-  <canvas id="particleCanvas"></canvas>
-
-  <!-- Navigation -->
-  <nav id="navbar">
-    <div class="nav-container">
-      <div class="nav-logo">
-        <span class="logo-bracket">[</span>
-        <span class="logo-text">Rangkheng@portfolio</span>
-        <span class="logo-cursor">_</span>
-        <span class="logo-bracket">]</span>
-      </div>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#hero" class="nav-link">~/home</a></li>
-        <li><a href="#about" class="nav-link">~/about</a></li>
-        <li><a href="#skills" class="nav-link">~/skills</a></li>
-        <li><a href="#projects" class="nav-link">~/projects</a></li>
-        <li><a href="#ctf" class="nav-link">~/ctf</a></li>
-        <li><a href="#contact" class="nav-link">~/contact</a></li>
-      </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+<!-- Floating transparent navigation -->
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Rangkheng<span>_</span></a>
+  <nav class="links" id="menu" aria-label="Main">
+    <a href="#top">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#ctf">CTF</a><a href="#contact">Contact</a>
   </nav>
+  <a class="navcta" href="#contact">Open to internships <svg class="star spin"><use href="#star"/></svg></a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
 
-  <!-- Hero Section -->
-  <section id="hero">
-    <div class="hero-bg">
-      <img src="cyber_bg.png" alt="Cybersecurity background" class="hero-bg-img" />
-      <div class="hero-overlay"></div>
-    </div>
-    <div class="matrix-rain" id="matrixRain"></div>
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="status-dot"></span>
-        <span>Available for opportunities</span>
-      </div>
-      <h1 class="hero-title">
-        <span class="greeting">Hello, World. I'm</span>
-        <span class="name-display" id="typedName"></span>
-      </h1>
-      <div class="terminal-box">
-        <div class="terminal-header">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-          <span class="terminal-title">terminal — bash</span>
-        </div>
-        <div class="terminal-body">
-          <div class="terminal-line">
-            <span class="prompt">┌──(</span><span class="user">rangkheng</span><span class="prompt">㉿</span><span
-              class="host">kali</span><span class="prompt">)-[</span><span class="path">~/portfolio</span><span
-              class="prompt">]</span>
-          </div>
-          <div class="terminal-line">
-            <span class="prompt">└─$ </span><span class="cmd" id="typedCmd"></span><span class="cursor-blink">█</span>
-          </div>
-          <div class="terminal-output" id="terminalOutput"></div>
-        </div>
-      </div>
-      <div class="hero-cta">
-        <a href="#projects" class="btn-primary" id="btn-view-work">
-          <span>View My Work</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </a>
-        <a href="#contact" class="btn-secondary" id="btn-contact">Get in Touch</a>
-      </div>
-    </div>
-    <div class="scroll-indicator">
-      <div class="scroll-line"></div>
-      <span>scroll</span>
-    </div>
-  </section>
+<main>
+<!-- HERO -->
+<section class="wrap hero" aria-label="Introduction">
+  <div class="word" aria-hidden="true"><span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span></div>
+  <div class="glow" aria-hidden="true"></div>
 
-  <!-- About Section -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">// 01. about</span>
-        <h2 class="section-title">Who Am I?</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-image-wrap">
-          <div class="about-img-frame">
-            <img src="avatar.png" alt="Profile" class="about-img" id="about-avatar" />
-            <div class="img-scan-line"></div>
-          </div>
-          <div class="about-stats">
-            <div class="stat-card">
-              <span class="stat-value" data-target="15">0</span>
-              <span class="stat-label">CTF Challenges</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-value" data-target="8">0</span>
-              <span class="stat-label">Projects</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-value" data-target="3">0</span>
-              <span class="stat-label">Certifications</span>
-            </div>
-          </div>
+  <!-- Behind The Mask: hacker layer underneath, real face revealed through a lens -->
+  <div class="stage" id="stage">
+    <img class="layer masked" src="hero-suit.webp" width="552" height="1100" alt="Rangkheng in a dark suit and tie, arms crossed">
+    <img class="layer real" src="hero-spidey.webp" width="552" height="1100" alt="The same pose in a red and blue Spider-Man suit">
+    <div class="lens" aria-hidden="true"><i></i><span>spidey sense</span></div>
+  </div>
+  <span class="scrolldown" aria-hidden="true">Scroll to explore</span>
+  <p class="hint" id="hint"><span class="dot"></span><span id="hintTxt">Hover to find the hero behind the suit</span></p>
+
+  <div class="hgrid">
+    <div class="intro">
+      <p class="script">Hello, I'm</p>
+      <h1 class="name"><span class="line"><span>Rangkheng</span></span></h1>
+      <p class="title">Cybersecurity student &amp; aspiring security researcher</p>
+      <p class="bio">A cybersecurity student with a relentless curiosity for how systems break, and how to fix them. I hunt flags in CTFs, practise penetration testing and build security tools.</p>
+      <p class="world"><svg class="ic"><use href="#shield"/></svg>Ethical hacker · CTF player</p>
+    </div>
+    <aside class="side">
+      <div class="tag"><span class="ring"><svg class="star spin"><use href="#star"/></svg></span><p>Breaking systems to make them safer.</p></div>
+      <ul class="stats">
+        <li><b data-count="15" data-suffix="+">15+</b><span>CTF challenges solved</span></li>
+        <li><b data-count="8">8</b><span>Projects built</span></li>
+        <li><b data-count="3">3</b><span>Certifications</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="wrap sec reveal" id="projects" aria-labelledby="pt">
+  <div class="shead"><h2 id="pt">Selected projects</h2><i></i><a href="https://github.com/imrnzqwan" class="more" target="_blank" rel="noopener noreferrer">View all on GitHub <svg class="la"><use href="#arrow"/></svg></a></div>
+  <div class="explorer" id="explorer">
+    <div class="xbar"><span class="xpath">~/rangkheng/lab</span><b class="xlogo">Rangkheng<span>.</span>lab</b><span class="xcount" id="xcount"></span></div>
+    <nav class="xside" id="xside" aria-label="Projects index"></nav>
+    <div class="strips" id="strips" role="list"></div>
+    <aside class="xinfo" id="xinfo" aria-live="polite"><span class="xi-k" id="xiK">Now previewing</span><b class="xi-t" id="xiT">Pick a strip</b><p class="xi-d" id="xiD">Hover a strip to preview a project, then click to open it.</p></aside>
+    <p class="xhint">Hover to preview &middot; click to open</p>
+    <div class="xdetail" id="xdetail" hidden>
+      <button class="xback" id="xback" type="button"><svg class="ic"><use href="#arr"/></svg>Back to lab</button>
+      <div class="xd-grid">
+        <div class="xd-text">
+          <span class="xd-num" id="xdNum"></span>
+          <p class="xd-kind" id="xdKind"></p>
+          <h3 class="xd-title" id="xdTitle"></h3>
+          <p class="xd-desc" id="xdDesc"></p>
+          <ul class="xd-tags" id="xdTags"></ul>
+          <a class="xd-go" id="xdGo" href="#" target="_blank" rel="noopener noreferrer"><span id="xdGoTxt">View on GitHub</span><svg class="la"><use href="#arrow"/></svg></a>
         </div>
-        <div class="about-text">
-          <p class="about-intro">
-            I'm a passionate <span class="highlight">cybersecurity student</span> with a relentless curiosity for how
-            systems break — and how to fix them.
-          </p>
-          <p>
-            Currently pursuing my degree in <span class="highlight">Computer Science with a focus on Information
-              Security</span>. I spend my spare time hunting flags in CTF competitions, learning penetration testing
-            methodologies, and contributing to open-source security tools.
-          </p>
-          <p>
-            My goal is to become a <span class="highlight">security researcher</span> focused on vulnerability discovery
-            and responsible disclosure. I believe in the ethical use of offensive security knowledge to make the digital
-            world safer.
-          </p>
-          <div class="about-tags">
-            <span class="tag">Ethical Hacker</span>
-            <span class="tag">CTF Player</span>
-            <span class="tag">Security Researcher</span>
-            <span class="tag">Python Dev</span>
-            <span class="tag">Linux Enthusiast</span>
-          </div>
-          <a href="#" class="btn-outline" id="btn-download-cv">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
-            </svg>
-            Download CV
-          </a>
-        </div>
+        <div class="xd-term"><div class="tbar"><i></i><i></i><i></i><span id="xdFile"></span></div><pre class="tbody" id="xdTerm"></pre></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Skills Section -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">// 02. skills</span>
-        <h2 class="section-title">Arsenal & Toolkit</h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-category" data-delay="0">
-          <div class="skill-cat-header">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </div>
-            <h3>Offensive Security</h3>
-          </div>
-          <div class="skill-list">
-            <div class="skill-item"><span class="skill-name">Penetration Testing</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="85"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">Web App Security</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="80"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">Network Exploitation</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="70"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">Reverse Engineering</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="65"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="skill-category" data-delay="100">
-          <div class="skill-cat-header">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="2" y="3" width="20" height="14" rx="2" />
-                <path d="M8 21h8M12 17v4" />
-              </svg>
-            </div>
-            <h3>Tools & Frameworks</h3>
-          </div>
-          <div class="skill-list">
-            <div class="skill-item"><span class="skill-name">Metasploit</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="80"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">Burp Suite</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="85"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">Wireshark / Nmap</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="90"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">Ghidra / IDA</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="60"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="skill-category" data-delay="200">
-          <div class="skill-cat-header">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-            <h3>Programming</h3>
-          </div>
-          <div class="skill-list">
-            <div class="skill-item"><span class="skill-name">Python</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="88"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">Bash / Shell</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="82"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">C / C++</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="70"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">JavaScript</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="65"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="skill-category" data-delay="300">
-          <div class="skill-cat-header">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="12" cy="12" r="3" />
-                <path
-                  d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
-              </svg>
-            </div>
-            <h3>Core Knowledge</h3>
-          </div>
-          <div class="skill-list">
-            <div class="skill-item"><span class="skill-name">Cryptography</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="75"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">Network Security</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="82"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">OSINT</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="78"></div>
-              </div>
-            </div>
-            <div class="skill-item"><span class="skill-name">Digital Forensics</span>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="68"></div>
-              </div>
-            </div>
+<!-- SKILLS BAND -->
+<section class="wrap sec band3 reveal" id="skills" aria-label="Education, skills and methodology">
+  <div class="colA">
+    <h2 class="lbl">Education</h2>
+    <div class="edu"><span class="yr">Current</span><h3>Degree in Computer Science</h3><p>Focus on Information Security</p></div>
+    <div class="edu"><span class="yr">2024</span><h3>Google Cybersecurity Certificate</h3><p>Coursera</p></div>
+    <div class="edu"><span class="yr">Q3 2025</span><h3>CompTIA Security+</h3><p>In progress, exam scheduled</p></div>
+    <h2 class="lbl sk">Skills &amp; toolkit</h2>
+    <ul class="pills" id="pills"></ul>
+  </div>
+  <div class="colB">
+    <h2 class="lbl">How I hack</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <div class="colC">
+    <span class="quote" aria-hidden="true">&ldquo;</span>
+    <blockquote>The quieter you become, the more you are able to hear.</blockquote>
+    <p class="src">Kali Linux motto</p>
+    <p class="sig">Rangkheng</p>
+    <p class="cta">Let's make the internet safer together. <svg class="star spin"><use href="#star"/></svg></p>
+  </div>
+</section>
+
+<!-- CTF & CERTS -->
+<section class="wrap sec reveal" id="ctf" aria-labelledby="ctt">
+  <div class="shead"><h2 id="ctt">CTF &amp; certifications</h2><i></i></div>
+  <div class="ctf">
+    <ol class="tl" id="tl"></ol>
+    <ul class="plat" id="plat"></ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="wrap sec contact reveal" id="contact" aria-labelledby="ct">
+  <div class="c-left">
+    <h2 id="ct" class="big">Let's work together <svg class="star spin"><use href="#star"/></svg></h2>
+    <p class="muted">Open to internships, CTF teams and security research collaborations. Drop me a message, or poke around the terminal.</p>
+    <ul class="crow">
+      <li><span class="ring red"><svg class="ic"><use href="#mail"/></svg></span><a href="mailto:student@security.dev">student@security.dev</a></li>
+      <li><span class="ring red"><svg class="ic"><use href="#gh"/></svg></span><a href="https://github.com/imrnzqwan" target="_blank" rel="noopener noreferrer">github.com/imrnzqwan</a></li>
+      <li><span class="ring red"><svg class="ic"><use href="#flag"/></svg></span><span>TryHackMe &middot; HackTheBox</span></li>
+      <li><span class="ring red"><svg class="ic"><use href="#pin"/></svg></span><span>Malaysia</span></li>
+    </ul>
+    <a class="rlink" href="mailto:student@security.dev"><span class="ring red"><svg class="ic"><use href="#arr"/></svg></span>Open to internships</a>
+  </div>
+
+  <div class="desk">
+    <div class="laptop">
+      <div class="lid">
+        <i class="cam" aria-hidden="true"></i>
+        <div class="scr">
+          <div class="term" id="term">
+            <div class="t-bar"><i></i><i></i><i></i><span>rangkheng@kali: ~</span></div>
+            <div class="t-out" id="tOut" role="log" aria-live="polite" aria-label="Terminal output"></div>
+            <form class="t-in" id="tForm" autocomplete="off">
+              <p class="t-l1">&#9484;&#9472;&#9472;(rangkheng@kali)-[~]</p>
+              <div class="t-row"><span class="t-ps">&#9492;&#9472;$</span><input id="tCmd" maxlength="60" spellcheck="false" autocapitalize="off" aria-label="Type a terminal command"></div>
+            </form>
           </div>
         </div>
       </div>
-
-      <!-- Tech Badges -->
-      <div class="tech-badges">
-        <span class="badge">Kali Linux</span>
-        <span class="badge">Parrot OS</span>
-        <span class="badge">Docker</span>
-        <span class="badge">Git</span>
-        <span class="badge">SQL</span>
-        <span class="badge">OWASP Top 10</span>
-        <span class="badge">TryHackMe</span>
-        <span class="badge">HackTheBox</span>
-        <span class="badge">VirtualBox</span>
-        <span class="badge">Nessus</span>
-        <span class="badge">SQLmap</span>
-        <span class="badge">Aircrack-ng</span>
+      <div class="deck" aria-hidden="true"><i></i></div>
+      <div class="mugw" aria-hidden="true">
+        <span class="steam"></span><span class="steam"></span><span class="steam"></span>
+        <svg class="mug" viewBox="0 0 80 90"><path d="M8 14h50v62a10 10 0 0 1-10 10H18A10 10 0 0 1 8 76z" fill="#1a1314"/><path d="M58 30h6a12 12 0 0 1 0 24h-6" fill="none" stroke="#1a1314" stroke-width="7"/><path d="M14 30h38M14 36h26" stroke="#ff3a5c" stroke-width="2" opacity=".7"/><ellipse cx="33" cy="14" rx="25" ry="5" fill="#2a1d1f"/></svg>
       </div>
     </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">// 03. projects</span>
-        <h2 class="section-title">Featured Projects</h2>
-      </div>
-      <div class="projects-grid">
-        <article class="project-card featured" id="proj-1">
-          <div class="project-card-inner">
-            <div class="project-header">
-              <div class="project-type">Featured</div>
-              <div class="project-links">
-                <a href="#" aria-label="GitHub" class="proj-link">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                  </svg>
-                </a>
-                <a href="#" aria-label="External link" class="proj-link">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">AutoRecon Framework</h3>
-            <p class="project-desc">Automated reconnaissance and enumeration tool built in Python that chains multiple
-              security tools (Nmap, Gobuster, Nikto) into a unified workflow for CTF and pentest environments.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Nmap</span><span>Bash</span><span>Docker</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" id="proj-2">
-          <div class="project-card-inner">
-            <div class="project-header">
-              <div class="project-type">Tool</div>
-              <div class="project-links">
-                <a href="#" aria-label="GitHub" class="proj-link">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">PhishDetect ML</h3>
-            <p class="project-desc">Machine learning model for phishing URL detection achieving 97.3% accuracy, trained
-              on a dataset of 50,000+ URLs using feature engineering and Random Forest classification.</p>
-            <div class="project-tech">
-              <span>Python</span><span>scikit-learn</span><span>NLP</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" id="proj-3">
-          <div class="project-card-inner">
-            <div class="project-header">
-              <div class="project-type">Research</div>
-              <div class="project-links">
-                <a href="#" aria-label="GitHub" class="proj-link">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Network Packet Analyzer</h3>
-            <p class="project-desc">Real-time packet capture and analysis tool with anomaly detection for encrypted
-              traffic, visualizing network topology and flagging suspicious patterns using Scapy.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Scapy</span><span>Flask</span><span>WebSocket</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" id="proj-4">
-          <div class="project-card-inner">
-            <div class="project-header">
-              <div class="project-type">CTF Tool</div>
-              <div class="project-links">
-                <a href="#" aria-label="GitHub" class="proj-link">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">CryptoSolver Toolkit</h3>
-            <p class="project-desc">Multi-cipher decode/encode toolkit supporting RSA, AES, classical ciphers and
-              frequency analysis. Built for CTF crypto challenges with a clean CLI interface.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Pycryptodome</span><span>CLI</span>
-            </div>
-          </div>
-        </article>
-      </div>
+    <div class="chips" id="chips" aria-label="Quick commands">
+      <button type="button">help</button><button type="button">whoami</button><button type="button">skills</button><button type="button">projects</button><button type="button">sudo hire-me</button>
     </div>
-  </section>
+  </div>
+</section>
+</main>
 
-  <!-- CTF / Achievements Section -->
-  <section id="ctf">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">// 04. achievements</span>
-        <h2 class="section-title">CTF & Certifications</h2>
-      </div>
-      <div class="ctf-layout">
-        <div class="ctf-timeline">
-          <h3 class="ctf-subtitle">CTF Competitions</h3>
-          <div class="timeline">
-            <div class="timeline-item" data-delay="0">
-              <div class="timeline-dot"></div>
-              <a href="writeups/picoctf-2024.html" class="timeline-content tl-clickable">
-                <div class="timeline-meta">
-                  <span class="tl-date">2024</span>
-                  <span class="tl-badge top3">Top 10%</span>
-                </div>
-                <h4>PicoCTF 2024</h4>
-                <p>Solved 35+ challenges across Web, Crypto, Forensics, and Binary Exploitation categories.</p>
-                <div class="tl-points">🏆 4,200 pts</div>
-                <div class="tl-readmore">Read Writeups <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg></div>
-              </a>
-            </div>
-            <div class="timeline-item" data-delay="100">
-              <div class="timeline-dot"></div>
-              <a href="writeups/nahamcon-2024.html" class="timeline-content tl-clickable">
-                <div class="timeline-meta">
-                  <span class="tl-date">2024</span>
-                  <span class="tl-badge">Finalist</span>
-                </div>
-                <h4>NahamCon CTF</h4>
-                <p>Collaborated with a team of 4, focusing on OSINT and web exploitation challenges.</p>
-                <div class="tl-points">🎯 2,800 pts</div>
-                <div class="tl-readmore">Read Writeups <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg></div>
-              </a>
-            </div>
-            <div class="timeline-item" data-delay="200">
-              <div class="timeline-dot"></div>
-              <a href="writeups/ctftime-2023.html" class="timeline-content tl-clickable">
-                <div class="timeline-meta">
-                  <span class="tl-date">2023</span>
-                  <span class="tl-badge">Participant</span>
-                </div>
-                <h4>CTFtime — Multiple Events</h4>
-                <p>Participated in 12+ events on CTFtime, building experience in Pwn and Reverse Engineering.</p>
-                <div class="tl-points">📈 Rating: 127</div>
-                <div class="tl-readmore">Read Writeups <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg></div>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="ctf-certs">
-          <h3 class="ctf-subtitle">Certifications & Platforms</h3>
-          <div class="cert-cards">
-            <div class="cert-card" id="cert-thm">
-              <div class="cert-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </div>
-              <div class="cert-info">
-                <h4>TryHackMe</h4>
-                <p>Top 5% Global Ranking</p>
-                <div class="cert-bar">
-                  <div class="cert-progress" data-width="90"></div>
-                </div>
-              </div>
-            </div>
-            <div class="cert-card" id="cert-htb">
-              <div class="cert-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M9 9l6 6M15 9l-6 6" />
-                </svg>
-              </div>
-              <div class="cert-info">
-                <h4>HackTheBox</h4>
-                <p>Pro Hacker Rank — 20+ Machines</p>
-                <div class="cert-bar">
-                  <div class="cert-progress" data-width="75"></div>
-                </div>
-              </div>
-            </div>
-            <div class="cert-card" id="cert-google">
-              <div class="cert-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <circle cx="12" cy="8" r="6" />
-                  <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
-                </svg>
-              </div>
-              <div class="cert-info">
-                <h4>Google Cybersecurity Certificate</h4>
-                <p>Coursera — 2024</p>
-                <div class="cert-bar">
-                  <div class="cert-progress" data-width="100"></div>
-                </div>
-              </div>
-            </div>
-            <div class="cert-card" id="cert-sec">
-              <div class="cert-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="M9 12l2 2 4-4" />
-                </svg>
-              </div>
-              <div class="cert-info">
-                <h4>CompTIA Security+ (In Progress)</h4>
-                <p>Exam Scheduled Q3 2025</p>
-                <div class="cert-bar">
-                  <div class="cert-progress" data-width="55"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<footer class="wrap foot"><span>&copy; <span id="yr"></span> Rangkheng</span><span>Built with Anton, Inter &amp; GSAP</span></footer>
 
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">// 05. contact</span>
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="section-subtitle">Open to internships, CTF teams, and security research collaborations.</p>
-      </div>
-      <div class="contact-layout">
-        <div class="contact-info">
-          <div class="contact-card" id="contact-email">
-            <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-            </div>
-            <div>
-              <span class="contact-label">Email</span>
-              <a href="mailto:student@security.dev" class="contact-value">student@security.dev</a>
-            </div>
-          </div>
-          <div class="contact-card" id="contact-github">
-            <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-              </svg>
-            </div>
-            <div>
-              <span class="contact-label">GitHub</span>
-              <a href="https://github.com" target="_blank" class="contact-value">github.com/yourusername</a>
-            </div>
-          </div>
-          <div class="contact-card" id="contact-linkedin">
-            <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-            </div>
-            <div>
-              <span class="contact-label">LinkedIn</span>
-              <a href="https://linkedin.com" target="_blank" class="contact-value">linkedin.com/in/yourusername</a>
-            </div>
-          </div>
-          <div class="contact-card" id="contact-discord">
-            <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z" />
-              </svg>
-            </div>
-            <div>
-              <span class="contact-label">Discord</span>
-              <a href="#" class="contact-value">yourtag#0000</a>
-            </div>
-          </div>
-        </div>
-        <form class="contact-form" id="contact-form">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="John Doe" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="john@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject"
-              placeholder="Internship opportunity / CTF team / Collaboration" required />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5"
-              placeholder="Tell me more about your project or opportunity..." required></textarea>
-          </div>
-          <button type="submit" class="btn-primary" id="btn-send">
-            <span>Send Message</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="22" y1="2" x2="11" y2="13" />
-              <polygon points="22 2 15 22 11 13 2 9 22 2" />
-            </svg>
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="footer">
-    <div class="footer-container">
-      <div class="footer-logo">
-        <span class="logo-bracket">[</span>
-        <span class="logo-text">Rangkheng@portfolio</span>
-        <span class="logo-bracket">]$</span>
-      </div>
-      <p class="footer-quote">"The quieter you become, the more you are able to hear." — Kali Linux</p>
-      <div class="footer-links">
-        <a href="https://github.com" target="_blank" aria-label="GitHub">GitHub</a>
-        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">LinkedIn</a>
-        <a href="https://tryhackme.com" target="_blank" aria-label="TryHackMe">TryHackMe</a>
-        <a href="https://hackthebox.com" target="_blank" aria-label="HackTheBox">HackTheBox</a>
-      </div>
-      <p class="footer-copy">© 2025 — Built with 💻 &amp; ☕ — All Rights Reserved</p>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="main.js" defer></script>
 </body>
-
 </html>

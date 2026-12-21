@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <title>PicoCTF 2024 Writeups | imran</title>
   <meta name="description" content="CTF writeups for PicoCTF 2024 — Web, Crypto, Forensics, and Binary Exploitation challenge solutions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="writeup.css" />
 </head>
 <body>
@@ -154,7 +157,7 @@ SELECT * FROM users WHERE username='admin' OR '1'='1' --' AND password='...'</co
               <span class="step-num">02</span>
               <div>
                 <strong>Decode the Token</strong>
-                <p>Paste the JWT into <a href="https://jwt.io/" target="_blank" rel="noopener">jwt.io</a>. The payload reveals <code>"role": "user"</code> — the field controlling access.</p>
+                <p>Paste the JWT into <a href="https://jwt.io/" target="_blank" rel="noopener noreferrer">jwt.io</a>. The payload reveals <code>"role": "user"</code> — the field controlling access.</p>
               </div>
             </div>
             <div class="wu-step">
