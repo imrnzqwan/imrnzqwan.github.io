@@ -289,7 +289,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 /* ---------------- Behind The Mask ---------------- */const stage = $('#stage'), hero = $('.hero'), hint = $('#hint');
 const touchOnly = matchMedia('(hover: none)').matches;
 if (touchOnly) $('#hintTxt').textContent = "Tap to find the hero behind the suit";
-const FACE = [0.47, 0.18];
+const FACE = [0.475, 0.18]; // face position as a fraction of the (padded) stage box
 let x = 0, y = 0, r = 0, tx = 0, ty = 0, tr = 0, raf = 0, touched = false, open = false;
 const radius = () => 30;
 const paint = () => {

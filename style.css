@@ -63,10 +63,10 @@ button{font:inherit;color:inherit}
 .glow{position:absolute;left:50%;bottom:0;width:min(900px,90vw);height:80%;transform:translateX(-50%);background:radial-gradient(closest-side,rgb(236 34 84/.35),rgb(126 22 33/.2) 55%,transparent);pointer-events:none}
 
 /* Behind The Mask */
-.stage{position:absolute;left:50%;bottom:0;height:min(86svh,900px);aspect-ratio:552/1100;transform:translateX(-50%);cursor:crosshair;touch-action:pan-y;
+.stage{position:absolute;left:50%;bottom:0;height:min(86svh,900px);aspect-ratio:662/1100;transform:translateX(-50%);cursor:crosshair;touch-action:pan-y;
   filter:drop-shadow(-3px 0 10px rgb(255 58 92/.35)) drop-shadow(3px 0 12px rgb(255 58 92/.25));
   -webkit-mask-image:linear-gradient(180deg,#000 84%,transparent);mask-image:linear-gradient(180deg,#000 84%,transparent)}
-.layer{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
 .masked{filter:brightness(.92) contrast(1.05)}
 .real{clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,22%))}
 .lens{position:absolute;left:0;top:0;width:calc(var(--r,0px)*2);height:calc(var(--r,0px)*2);transform:translate(calc(var(--px,0px) - 50%),calc(var(--py,0px) - 50%));
