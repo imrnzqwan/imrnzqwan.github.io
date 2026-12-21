@@ -3,26 +3,53 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGsap = () => window.gsap && !reduce;
 
 /* ---------------- intro: glitch comic title sequence ---------------- */
-// Original spider emblems (not any studio's logo), built as SVG strings.
+// Original spider emblem (not any studio's logo), built as an SVG string.
 const mirror = pts => pts.split(' ').map(p => { const [x, y] = p.split(','); return `${200 - x},${y}`; }).join(' ');
 const legs = (arr, extra = '') => arr.map(p => `<polyline points="${p}"/><polyline points="${mirror(p)}"/>`).join('') + extra;
 const EMBLEMS = [
-  { cls: 'e1', svg: `<rect class="fld" x="22" y="30" width="156" height="184"/>
-    <g class="l">${legs(['88,86 54,44 46,6', '86,96 34,74 12,36', '86,108 30,126 10,168', '90,118 52,168 42,230'])}</g>
-    <g class="b"><ellipse cx="100" cy="92" rx="17" ry="19"/><ellipse cx="100" cy="146" rx="25" ry="38"/></g>` },
-  { cls: 'e2', svg: `<circle class="hr" cx="90" cy="124" r="82"/><circle class="rg" cx="100" cy="120" r="82"/>
-    <g class="l">${legs(['90,100 64,76 60,50', '88,108 54,100 38,80', '88,120 56,136 42,158', '92,130 68,164 66,188'])}</g>
-    <g class="b"><ellipse cx="100" cy="104" rx="13" ry="14"/><ellipse cx="100" cy="140" rx="19" ry="26"/></g>` },
   { cls: 'e3', x: true, svg: `<g class="l">${legs(['92,74 62,42 56,8', '96,78 66,46 61,8', '90,92 40,80 16,46', '92,97 42,86 20,50',
       '88,112 38,128 14,170', '90,118 41,134 19,174', '92,128 58,178 48,232', '96,130 62,180 53,232'])}</g>
     <g class="b"><polygon points="100,40 112,58 100,74 88,58"/><polygon points="100,80 126,112 100,196 74,112"/></g>` },
 ];
+/* ---------------- sound: plays on its own (sound.js) ----------------
+   Sound is on by default. Browsers keep audio silent until the visitor's first
+   click, tap or key press, so the audio is resumed on that first gesture. */
+const SND = window.SND, sndBtn = $('#snd');
+let sndPref = 'on'; try { sndPref = localStorage.getItem('snd') || 'on'; } catch (e) { /* ignore */ }
+const soundWanted = () => sndPref !== 'off' && !!SND;
+const setMusic = (on, save = true) => {
+  if (!SND || !sndBtn) return;
+  if (on) { SND.unlock(); SND.music.start(); } else SND.music.stop();
+  sndBtn.setAttribute('aria-pressed', String(on));
+  sndBtn.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music');
+  if (save) { sndPref = on ? 'on' : 'off'; try { localStorage.setItem('snd', sndPref); } catch (e) { /* ignore */ } }
+};
+let unlockedAt = 0;
+if (SND) {
+  SND.unlock(); // allowed straight away on sites the browser already trusts
+  SND.onState = live => sndBtn && sndBtn.classList.toggle('live', live);
+  const wake = () => {
+    if (SND.running()) return;
+    if (soundWanted()) { SND.unlock(); unlockedAt = performance.now(); }
+  };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, wake, { capture: true, passive: true }));
+} else if (sndBtn) sndBtn.hidden = true;
+if (sndBtn) sndBtn.addEventListener('click', () => {
+  // the click that only woke the audio up should not also switch it off
+  if (performance.now() - unlockedAt < 600) return setMusic(true);
+  setMusic(!(SND.music.playing && SND.running()));
+});
+
 function runIntro() {
   const el = $('#intro');
   if (!el) return Promise.resolve();
   let seen = false;
   try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) { /* storage blocked */ }
-  if (seen) { el.remove(); return Promise.resolve(); }
+  if (seen) {
+    el.remove();
+    if (soundWanted()) setMusic(true, false);
+    return Promise.resolve();
+  }
   document.documentElement.classList.add('intro-lock');
   const stage = $('#iStage'), k = matchMedia('(max-width: 767px)').matches ? 0.5 : 1;
   const SLICES = 5, rnd = (a, b) => a + Math.random() * (b - a), sign = () => (Math.random() < 0.5 ? -1 : 1);
@@ -35,10 +62,12 @@ function runIntro() {
     stage.append(e); return e;
   };
   const embs = EMBLEMS.map(m => build(m.cls, svgWrap(m.svg), m.x));
-  embs.push(build('nm', '<span class="w">Rangkheng<b>_</b></span>'));
+  embs.push(build('nm', '<span class="w">saki1k0<b>_</b></span>'));
   const ht = $('#ht'), hatch = $('#hatch'), t0 = performance.now();
 
   let stopped = false, jitter = 0, resolve;
+  const soundOn = soundWanted();
+  const fx = (name, ...a) => { if (soundOn && SND && SND.running() && !stopped) SND.sfx[name](...a); }; // silent until the browser allows audio
   const done = new Promise(r => { resolve = r; });
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const finish = () => {
@@ -47,6 +76,7 @@ function runIntro() {
     const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 200 : 600, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' });
     document.documentElement.classList.remove('intro-lock');
     resolve();
+    if (soundOn) setMusic(true, false);
     a.onfinish = () => el.remove();
     setTimeout(() => el.remove(), 900); // in case animations are paused (background tab)
   };
@@ -58,6 +88,7 @@ function runIntro() {
   const show = async (e, hold, last) => {
     embs.forEach(x => { x.style.visibility = x === e ? 'visible' : 'hidden'; });
     const r = e.querySelector('.layer.r'), c = e.querySelector('.layer.c');
+    if (last) { fx('impact'); fx('glitch', 0.3, 0.6); } else fx('glitch', 0.4, 1);
     e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'steps(5)', fill: 'forwards' });
     slide(e, 400, () => [sign() * rnd(20, 40) * k, sign() * rnd(8, 20) * k, 0]);
     jitter = setInterval(() => {
@@ -67,10 +98,11 @@ function runIntro() {
       ht.setAttribute('patternTransform', `translate(${drift} 0)`);
       hatch.setAttribute('patternTransform', `rotate(45) translate(${drift} 0)`);
     }, 110);
-    setTimeout(() => { if (!stopped) slide(e, 150, () => [sign() * rnd(10, 30) * k, sign() * rnd(6, 16) * k, 0]); }, 400 + hold / 2);
+    setTimeout(() => { if (!stopped) { fx('glitch', 0.15, 0.5); slide(e, 150, () => [sign() * rnd(10, 30) * k, sign() * rnd(6, 16) * k, 0]); } }, 400 + hold / 2);
     await sleep(400 + hold);
     clearInterval(jitter);
     if (stopped || last) return;
+    fx('whoosh');
     r.animate([{ transform: r.style.transform }, { transform: `translate(${-12 * k}px,0)` }], { duration: 300, fill: 'forwards' });
     c.animate([{ transform: c.style.transform }, { transform: `translate(${12 * k}px,0)` }], { duration: 300, fill: 'forwards' });
     e.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.04)' }], { duration: 300, fill: 'forwards' });
@@ -84,7 +116,7 @@ function runIntro() {
       n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'forwards' });
       await sleep(900); finish(); return;
     }
-    for (let i = 0; i < embs.length && !stopped; i++) await show(embs[i], i === embs.length - 1 ? 750 : 420, i === embs.length - 1);
+    for (let i = 0; i < embs.length && !stopped; i++) await show(embs[i], i === embs.length - 1 ? 850 : 650, i === embs.length - 1);
     finish();
   })();
   return done;

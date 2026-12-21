@@ -43,6 +43,15 @@ button{font:inherit;color:inherit}
   transition:background var(--ease),border-color var(--ease)}
 .nav.scrolled{background:rgb(20 12 12/.5);border-color:rgb(255 255 255/.14)}
 .logo{font:400 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.04em;margin-right:auto}
+.snd{display:flex;align-items:flex-end;gap:3px;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgb(255 255 255/.14);background:transparent;color:#fff;cursor:pointer;transition:border-color var(--ease),background var(--ease)}
+.snd:hover,.snd:focus-visible{border-color:rgb(255 255 255/.4);outline:none}
+.snd i{display:block;width:3px;height:4px;margin-bottom:15px;border-radius:2px;background:var(--hot);transition:height .3s}
+.snd span{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 15px 8px;color:#e6dcdc}
+.snd[aria-pressed=true].live i{animation:eq .9s ease-in-out infinite alternate}
+.snd[aria-pressed=true].live i:nth-child(2){animation-delay:-.3s;animation-duration:.7s}
+.snd[aria-pressed=true].live i:nth-child(3){animation-delay:-.6s;animation-duration:1s}
+.snd[aria-pressed=true].live i:nth-child(4){animation-delay:-.15s;animation-duration:.8s}
+@keyframes eq{from{height:3px}to{height:14px}}
 .logo span{color:var(--hot);animation:blink 1s steps(1) infinite}
 .links{display:flex;gap:4px}
 .links a{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;padding:10px 14px;border-radius:999px;color:#e6dcdc;transition:color var(--ease),background var(--ease)}
@@ -236,6 +245,7 @@ button{font:inherit;color:inherit}
 @media (max-width:1023px){
   .links{gap:0}.links a{padding:10px}
   .navcta,.scrolldown{display:none}
+  .snd{padding:0 14px}.snd span{display:none}
   .hero{height:auto;min-height:100svh;flex-direction:column;align-items:stretch;padding-top:96px}
   .word{position:relative;inset:auto;font-size:22vw}
   .stage{position:relative;left:auto;transform:none;margin:-12vw auto 0;height:auto;width:min(380px,70vw)}
@@ -280,8 +290,7 @@ button{font:inherit;color:inherit}
   .xdetail{position:fixed;z-index:120;padding:20px;padding-top:24px}
 }
 @media (prefers-reduced-motion:reduce){
-  .spin,.logo span,.blink,.hint .dot,.caret,.steam,.lens::before{animation:none}
-  html{scroll-behavior:auto}
+  .spin,.logo span,.blink,.hint .dot,.caret,.steam,.lens::before,  html{scroll-behavior:auto}
   .strip,.strip .open,.strip .vt{transition:none}
 }
 
@@ -351,3 +360,5 @@ html.intro-lock{overflow:hidden}
 .i-skip{position:absolute;top:24px;right:24px;z-index:2;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:none;border:1px solid transparent;border-radius:999px;padding:10px 16px;cursor:pointer;transition:border-color var(--ease)}
 .i-skip:hover,.i-skip:focus-visible{border-color:#fff;outline:none}
 @media (max-width:767px){.i-stage{height:35vh}}
+/* handle is written in lowercase: saki1k0_ */
+.logo,.emb.nm .w{text-transform:none}
