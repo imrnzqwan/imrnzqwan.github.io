@@ -19,6 +19,18 @@
 </head>
 <body id="top">
 <div class="bgfx" aria-hidden="true"></div>
+<div class="opener" id="intro" aria-hidden="true">
+  <svg class="sprite" width="0" height="0"><defs>
+    <pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.1" fill="#3CD13C"/></pattern>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#F2E14A"/><circle cx="9" cy="9" r="1.6" fill="#3FD6E8"/></pattern>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="9" fill="#3CD13C"/></pattern>
+    <pattern id="stripes" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#3A3FF0"/></pattern>
+    <linearGradient id="marble" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="170" y2="230"><stop offset="0" stop-color="#E85BE6"/><stop offset=".55" stop-color="#B04BE8"/><stop offset="1" stop-color="#F7A8F0"/></linearGradient>
+  </defs></svg>
+  <div class="i-stage" id="iStage"></div>
+  <p class="i-label">Entering the multiverse</p>
+  <button class="i-skip" id="iSkip" type="button">Skip intro</button>
+</div>
 <div class="cursor" id="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"></i></div>
 <svg class="sprite" width="0" height="0" aria-hidden="true">
   <defs>

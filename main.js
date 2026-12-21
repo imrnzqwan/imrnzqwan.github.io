@@ -2,6 +2,94 @@ const $ = (s, el = document) => el.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGsap = () => window.gsap && !reduce;
 
+/* ---------------- intro: glitch comic title sequence ---------------- */
+// Original spider emblems (not any studio's logo), built as SVG strings.
+const mirror = pts => pts.split(' ').map(p => { const [x, y] = p.split(','); return `${200 - x},${y}`; }).join(' ');
+const legs = (arr, extra = '') => arr.map(p => `<polyline points="${p}"/><polyline points="${mirror(p)}"/>`).join('') + extra;
+const EMBLEMS = [
+  { cls: 'e1', svg: `<rect class="fld" x="22" y="30" width="156" height="184"/>
+    <g class="l">${legs(['88,86 54,44 46,6', '86,96 34,74 12,36', '86,108 30,126 10,168', '90,118 52,168 42,230'])}</g>
+    <g class="b"><ellipse cx="100" cy="92" rx="17" ry="19"/><ellipse cx="100" cy="146" rx="25" ry="38"/></g>` },
+  { cls: 'e2', svg: `<circle class="hr" cx="90" cy="124" r="82"/><circle class="rg" cx="100" cy="120" r="82"/>
+    <g class="l">${legs(['90,100 64,76 60,50', '88,108 54,100 38,80', '88,120 56,136 42,158', '92,130 68,164 66,188'])}</g>
+    <g class="b"><ellipse cx="100" cy="104" rx="13" ry="14"/><ellipse cx="100" cy="140" rx="19" ry="26"/></g>` },
+  { cls: 'e3', x: true, svg: `<g class="l">${legs(['92,74 62,42 56,8', '96,78 66,46 61,8', '90,92 40,80 16,46', '92,97 42,86 20,50',
+      '88,112 38,128 14,170', '90,118 41,134 19,174', '92,128 58,178 48,232', '96,130 62,180 53,232'])}</g>
+    <g class="b"><polygon points="100,40 112,58 100,74 88,58"/><polygon points="100,80 126,112 100,196 74,112"/></g>` },
+];
+function runIntro() {
+  const el = $('#intro');
+  if (!el) return Promise.resolve();
+  let seen = false;
+  try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) { /* storage blocked */ }
+  if (seen) { el.remove(); return Promise.resolve(); }
+  document.documentElement.classList.add('intro-lock');
+  const stage = $('#iStage'), k = matchMedia('(max-width: 767px)').matches ? 0.5 : 1;
+  const SLICES = 5, rnd = (a, b) => a + Math.random() * (b - a), sign = () => (Math.random() < 0.5 ? -1 : 1);
+  const svgWrap = inner => `<svg viewBox="0 0 200 240" aria-hidden="true">${inner}</svg>`;
+  const build = (cls, inner, withX) => {
+    const e = document.createElement('div'); e.className = 'emb ' + cls;
+    e.innerHTML = (withX ? `<div class="layer x">${inner}</div>` : '') + `<div class="layer c">${inner}</div><div class="layer r">${inner}</div>` +
+      `<div class="layer m">${Array.from({ length: SLICES }, () => `<div class="slice">${inner}</div>`).join('')}</div>`;
+    [...e.querySelectorAll('.slice')].forEach((s, i) => s.style.setProperty('clip-path', `inset(${i * 100 / SLICES}% 0 ${(SLICES - 1 - i) * 100 / SLICES}% 0)`));
+    stage.append(e); return e;
+  };
+  const embs = EMBLEMS.map(m => build(m.cls, svgWrap(m.svg), m.x));
+  embs.push(build('nm', '<span class="w">Rangkheng<b>_</b></span>'));
+  const ht = $('#ht'), hatch = $('#hatch'), t0 = performance.now();
+
+  let stopped = false, jitter = 0, resolve;
+  const done = new Promise(r => { resolve = r; });
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const finish = () => {
+    if (stopped) return; stopped = true; clearInterval(jitter);
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) { /* ignore */ }
+    const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 200 : 600, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' });
+    document.documentElement.classList.remove('intro-lock');
+    resolve();
+    a.onfinish = () => el.remove();
+    setTimeout(() => el.remove(), 900); // in case animations are paused (background tab)
+  };
+  $('#iSkip').addEventListener('click', finish);
+  addEventListener('keydown', e => { if (e.key === 'Escape') finish(); });
+
+  const slide = (e, dur, frames) => [...e.querySelectorAll('.slice')].forEach(s =>
+    s.animate(frames().map(x => ({ transform: `translateX(${x}px)` })), { duration: dur, easing: `steps(${frames().length + 3})`, fill: 'forwards' }));
+  const show = async (e, hold, last) => {
+    embs.forEach(x => { x.style.visibility = x === e ? 'visible' : 'hidden'; });
+    const r = e.querySelector('.layer.r'), c = e.querySelector('.layer.c');
+    e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'steps(5)', fill: 'forwards' });
+    slide(e, 400, () => [sign() * rnd(20, 40) * k, sign() * rnd(8, 20) * k, 0]);
+    jitter = setInterval(() => {
+      r.style.transform = `translate(${-rnd(2, 6) * k}px,${rnd(-2, 2) * k}px)`;
+      c.style.transform = `translate(${rnd(2, 6) * k}px,${rnd(-2, 2) * k}px)`;
+      const drift = ((performance.now() - t0) / 100) % 14; // ~10px/s texture drift
+      ht.setAttribute('patternTransform', `translate(${drift} 0)`);
+      hatch.setAttribute('patternTransform', `rotate(45) translate(${drift} 0)`);
+    }, 110);
+    setTimeout(() => { if (!stopped) slide(e, 150, () => [sign() * rnd(10, 30) * k, sign() * rnd(6, 16) * k, 0]); }, 400 + hold / 2);
+    await sleep(400 + hold);
+    clearInterval(jitter);
+    if (stopped || last) return;
+    r.animate([{ transform: r.style.transform }, { transform: `translate(${-12 * k}px,0)` }], { duration: 300, fill: 'forwards' });
+    c.animate([{ transform: c.style.transform }, { transform: `translate(${12 * k}px,0)` }], { duration: 300, fill: 'forwards' });
+    e.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.04)' }], { duration: 300, fill: 'forwards' });
+    await sleep(300);
+    e.style.visibility = 'hidden'; // guarantee it is gone even if animations lag (background tab, slow device)
+    await sleep(120);
+  };
+  (async () => {
+    if (reduce) {
+      const n = embs[embs.length - 1];
+      n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'forwards' });
+      await sleep(900); finish(); return;
+    }
+    for (let i = 0; i < embs.length && !stopped; i++) await show(embs[i], i === embs.length - 1 ? 750 : 420, i === embs.length - 1);
+    finish();
+  })();
+  return done;
+}
+const introDone = runIntro();
 /* ---------------- content (from the old portfolio) ---------------- */
 const GH = 'https://github.com/imrnzqwan';
 const LAB = [
@@ -244,13 +332,14 @@ stage.addEventListener('click', e => {
   toFace(); tr = open ? stage.offsetHeight * 1.1 : 0; go();
 });
 addEventListener('resize', () => { if (open) { toFace(); tr = stage.offsetHeight * 1.1; go(); } });
-setTimeout(() => { if (touched) return; toFace(); tr = radius() * 0.9; go();
-  setTimeout(() => { if (!touched) { tr = 0; go(); } }, 1300); }, reduce ? 600 : 2300);
+introDone.then(() => setTimeout(() => { if (touched) return; toFace(); tr = radius() * 0.9; go();
+  setTimeout(() => { if (!touched) { tr = 0; go(); } }, 1300); }, reduce ? 600 : 2300));
 
 /* ---------------- GSAP motion ---------------- */
 if (hasGsap()) {
   gsap.registerPlugin(ScrollTrigger);
-  const tl = gsap.timeline();
+  const tl = gsap.timeline({ paused: true });
+  introDone.then(() => tl.play());
   tl.from('.word span', { clipPath: 'inset(100% 0 0 0)', yPercent: 30, duration: 0.9, ease: 'power4.out', stagger: 0.05 })
     .from('.stage', { opacity: 0, scale: 1.05, duration: 1.2, ease: 'power2.out', transformOrigin: '50% 100%' }, 0.2)
     .from('.glow', { opacity: 0, duration: 1.2 }, 0.2)
