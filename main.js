@@ -62,7 +62,7 @@ function runIntro() {
     stage.append(e); return e;
   };
   const embs = EMBLEMS.map(m => build(m.cls, svgWrap(m.svg), m.x));
-  embs.push(build('nm', '<span class="w">saki1k0<b>_</b></span>'));
+  embs.push(build('nm', '<span class="w">saki1k0</span>'));
   const ht = $('#ht'), hatch = $('#hatch'), t0 = performance.now();
 
   let stopped = false, jitter = 0, resolve;
