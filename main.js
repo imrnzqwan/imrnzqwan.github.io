@@ -66,7 +66,7 @@ function runIntro() {
   const ht = $('#ht'), hatch = $('#hatch'), t0 = performance.now();
 
   let stopped = false, jitter = 0, resolve;
-  const soundOn = soundWanted();
+  let soundOn = false;
   const fx = (name, ...a) => { if (soundOn && SND && SND.running() && !stopped) SND.sfx[name](...a); }; // silent until the browser allows audio
   const done = new Promise(r => { resolve = r; });
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -110,7 +110,31 @@ function runIntro() {
     e.style.visibility = 'hidden'; // guarantee it is gone even if animations lag (background tab, slow device)
     await sleep(120);
   };
+  // start screen: the key press / tap is the gesture browsers need before audio can play
+  const gate = $('#iGate'), mute = $('#iMute');
+  el.classList.add('gated');
+  const entered = new Promise(res => {
+    let went = false;
+    const go = withSound => {
+      if (went || stopped) return; went = true;
+      removeEventListener('keydown', onKey, true);
+      soundOn = withSound && !!SND;
+      if (soundOn) { SND.unlock(); SND.sfx.power(); try { localStorage.setItem('snd', 'on'); } catch (e) { /* ignore */ } sndPref = 'on'; }
+      gate.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'steps(4)', fill: 'forwards' });
+      setTimeout(() => { gate.remove(); el.classList.remove('gated'); res(); }, 320);
+    };
+    const onKey = e => {
+      if (e.key === 'Escape' || e.key === 'Tab' || e.key === 'Shift' || e.altKey || e.ctrlKey || e.metaKey) return; // Esc skips, Tab reaches the mute link
+      if (document.activeElement === mute && (e.key === 'Enter' || e.key === ' ')) return; // let the button handle it
+      e.preventDefault(); go(true);
+    };
+    addEventListener('keydown', onKey, true);
+    gate.addEventListener('click', e => { if (e.target !== mute) go(true); });
+    mute.addEventListener('click', () => go(false));
+  });
   (async () => {
+    await entered;
+    if (stopped) return;
     if (reduce) {
       const n = embs[embs.length - 1];
       n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'forwards' });

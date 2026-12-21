@@ -362,3 +362,16 @@ html.intro-lock{overflow:hidden}
 @media (max-width:767px){.i-stage{height:35vh}}
 /* handle is written in lowercase: saki1k0_ */
 .logo,.emb.nm .w{text-transform:none}
+/* start screen: one key press / tap unlocks audio (browsers require it) */
+.i-gate{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#000;cursor:pointer;-webkit-user-select:none;user-select:none}
+.i-press{font:400 clamp(30px,5vw,64px)/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-align:center;padding:0 24px;animation:ipulse 1.6s ease-in-out infinite}
+.i-press .k-tap{display:none}
+@media (hover:none),(pointer:coarse){.i-press .k-key{display:none}.i-press .k-tap{display:inline}}
+.i-hint{display:flex;align-items:flex-end;gap:3px;font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgb(255 255 255/.55)}
+.i-hint i{display:block;width:3px;height:4px;border-radius:2px;background:var(--hot);animation:eq .9s ease-in-out infinite alternate}
+.i-hint i:nth-child(2){animation-delay:-.3s;animation-duration:.7s}.i-hint i:nth-child(3){animation-delay:-.6s}.i-hint i:nth-child(4){animation-delay:-.15s;animation-duration:.8s;margin-right:10px}
+.i-mute{position:absolute;bottom:32px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgb(255 255 255/.4);background:none;border:0;border-bottom:1px solid rgb(255 255 255/.2);padding:4px 0;cursor:pointer}
+.i-mute:hover,.i-mute:focus-visible{color:#fff;border-color:#fff;outline:none}
+.opener.gated .i-label,.opener.gated .i-stage,.opener.gated .i-skip{visibility:hidden}
+@keyframes ipulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.i-press,.i-hint i{animation:none}}
