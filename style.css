@@ -220,6 +220,7 @@ button{font:inherit;color:inherit}
 .plat .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .plat h3{font-size:14px;font-weight:600}
 .plat span{font-size:12px;color:var(--mut);text-align:right}
+.plat .cert{justify-self:start;font-size:12px;color:var(--hot);text-decoration:underline;text-underline-offset:3px}
 .plat .bar{height:3px;background:rgb(255 255 255/.12);border-radius:2px;overflow:hidden}
 .plat .bar b{display:block;height:100%;background:var(--hot);width:var(--w)}
 

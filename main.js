@@ -182,6 +182,7 @@ const STEPS = [
 ];
 const CTFS = CTF_EVENTS.map((x, i) => ({ yr: ['2024', '2024', '2023'][i], ...x }));
 const PLATFORMS = [
+  ['Certified Red Team Analyst (CRTA)', 'CyberWarFare Labs, Nov 2026', 100, 'certs/crta.webp'],
   ['TryHackMe', 'Top 5% global ranking', 90],
   ['HackTheBox', 'Pro Hacker rank, 20+ machines', 75],
   ['Google Cybersecurity Certificate', 'Coursera, 2024', 100],
@@ -197,8 +198,8 @@ $('#tl').innerHTML = CTFS.map(c => `
   <li><a href="${c.href}"><span class="yr">${c.yr}</span>
     <div><h3>${c.title}<span class="badge">${c.kind.split('· ')[1] || ''}</span></h3><p>${c.desc}</p></div>
     <span class="go">Writeups <svg><use href="#arr"/></svg></span></a></li>`).join('');
-$('#plat').innerHTML = PLATFORMS.map(([n, d, w]) => `
-  <li><div class="row"><h3>${n}</h3><span>${d}</span></div><div class="bar"><b data-w="${w}"></b></div></li>`).join('');
+$('#plat').innerHTML = PLATFORMS.map(([n, d, w, cert]) => `
+  <li><div class="row"><h3>${n}</h3><span>${d}</span></div>${cert ? `<a class="cert" href="${cert}" target="_blank" rel="noopener">View certificate</a>` : ''}<div class="bar"><b data-w="${w}"></b></div></li>`).join('');
 document.querySelectorAll('.plat .bar b').forEach(b => b.style.setProperty('--w', b.dataset.w + '%'));
 $('#yr').textContent = new Date().getFullYear();
 
