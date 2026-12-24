@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Check suspicious Telegram messages, links and files, save cases and find links between scams.">
+<meta name="color-scheme" content="dark">
+<title>TeleJaga: Telegram scam checking centre</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#messages">Skip to message check</a>
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="#dashboard" aria-label="TeleJaga, dashboard"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="l1" d="M8 3h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H14l-7 5v-5.200A6 6 0 0 1 2 19V9a6 6 0 0 1 6-6z"/><path class="l2" d="M9 11h14M9 17h8M20 18.500l4-3"/></svg></a>
+    <nav aria-label="Main menu">
+      <a data-nav="dashboard" href="#dashboard" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Dashboard</span></a>
+      <a data-nav="messages" href="#messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg><span>Messages</span></a>
+      <a data-nav="files" href="#files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h4"/></svg><span>Files</span></a>
+      <a data-nav="investigate" href="investigate.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Investigate</span></a>
+      <a data-nav="case-list" href="#case-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3zM3 11h18"/></svg><span>Cases</span></a>
+      <a data-nav="ioc" href="#ioc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><span>IOC</span></a>
+      <a data-nav="practice" href="#practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5"/></svg><span>Practice</span></a>
+      <a data-nav="emergency" href="#emergency" class="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 17H3zM12 10v4M12 17v.5"/></svg><span>Need help?</span></a>
+    </nav>
+  </aside>
+  <div class="body">
+    <header class="bar">
+      <strong>TeleJaga</strong>
+      <div class="filters" id="filters">
+        <label>Time <select id="f-time"><option value="0">All</option><option value="7">7 days</option><option value="30">30 days</option></select></label>
+        <label>Risk <select id="f-level"><option value="">All</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+        <input id="f-text" type="search" placeholder="Search domain, IP, username" aria-label="Search cases">
+      </div>
+      <div class="tools"><button id="tour-start" type="button">Tutorial</button><button id="full" type="button" hidden>Full screen</button></div>
+    </header>
+    <p class="demo-bar" id="demo-bar" hidden><span>This is <b>sample data</b>, not real scams. It disappears when you save your first case.</span> <button id="demo-clear" type="button">Remove sample data</button></p>
+
+    <main>
+      <section class="view dash" id="v-dashboard">
+        <div class="hero card">
+          <canvas id="globe" aria-hidden="true"></canvas>
+          <div class="title"><h1>Telegram Scam Checking Centre</h1><p>Check messages, investigate domains and find links between cases.</p><div id="start" hidden><button id="demo-load" type="button">Show sample data</button></div></div>
+          <div class="card activity"><h2>Last 14 days</h2><span>All cases</span><div id="b-all"></div><span>High risk</span><div id="b-high"></div></div>
+          <p class="globe-note" id="globe-note"></p>
+          <div class="ask">
+            <label class="vh" for="quick">Message to check</label>
+            <textarea id="quick" rows="1" maxlength="20000" spellcheck="false" placeholder="Paste a message or link"></textarea>
+            <button id="quick-go" class="primary" type="button">Check</button>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="card kpi"><span>Total cases</span><div><b id="k-all">0</b><small id="k-all-w"></small></div></div>
+          <div class="card kpi"><span>High risk</span><div><b id="k-high">0</b><small id="k-high-w"></small></div></div>
+          <div class="card kpi"><span>Domains investigated</span><div><b id="k-dom">0</b><small id="k-dom-w"></small></div></div>
+          <div class="card kpi"><span>Action taken</span><div><b id="k-rep">0</b><small id="k-rep-w"></small></div></div>
+        </div>
+        <div class="card seq"><h2>Case timeline</h2><div id="seq"></div></div>
+        <div class="card recent"><h2>Recent cases</h2><ul class="recent-list" id="recent"></ul></div>
+        <div class="card camp"><h2>Linked campaigns</h2><div class="groups" id="camp"></div></div>
+        <div class="rail">
+          <div class="card"><h2>Open cases</h2><div id="gauge"></div></div>
+          <div class="card"><h2>Risk level</h2><dl class="levels"><div class="high"><dt>High</dt><dd id="l-high">0</dd></div><div class="medium"><dt>Medium</dt><dd id="l-medium">0</dd></div><div class="low"><dt>Low</dt><dd id="l-low">0</dd></div><div><dt>Resolved</dt><dd id="l-done">0</dd></div></dl></div>
+          <div class="card"><h2>Most common signs</h2><ul class="meters" id="m-signs"></ul></div>
+          <div class="card"><h2>MITRE ATT&amp;CK techniques</h2><ul class="meters amber" id="m-attack"></ul></div>
+        </div>
+      </section>
+
+      <section class="view page" id="v-messages" hidden>
+        <div class="intro"><h1>Check a message</h1><p>Paste a message or link, or add a screenshot of a QR code. Nothing is sent anywhere; the check runs entirely in this browser.</p></div>
+        <div class="two">
+          <div class="stack">
+            <label for="msg">Message or link</label>
+            <textarea id="msg" rows="9" maxlength="20000" spellcheck="false" placeholder="Example: Telegram Support: your account will be deleted…"></textarea>
+            <div class="row"><button id="go" class="primary" type="button">Check message</button><label class="btn" for="qr">Read a QR code</label><input id="qr" type="file" accept="image/*" class="vh"><button id="clear" type="button">Clear</button></div>
+            <p class="muted" id="qrout" role="status"></p>
+            <div class="row samples" id="samples"><span>Try an example:</span></div>
+            <p class="muted">This check misses many scams. On 5,485 reported English scam texts it had not seen before, it flagged 40%; on 57 Malay ones, 19%. It does not open links or know whether a site has been reported. If in doubt, call the person on a number you already have.</p>
+          </div>
+          <div class="card result" id="result" aria-live="polite">
+            <div id="empty" class="empty"><p>The result will appear here, with the suspicious parts marked in the message.</p></div>
+            <div id="report" class="stack" hidden>
+              <div class="verdict" id="verdict"><h2 id="vtitle"></h2><p id="vtext"></p></div>
+              <div class="bubble" id="bubble"></div>
+              <ol class="signs" id="signs"></ol>
+              <div id="linkbox" hidden><h3>Links in the message</h3><ul class="links" id="links"></ul></div>
+              <div id="attackbox" hidden><h3>MITRE ATT&amp;CK techniques</h3><ul class="tags" id="attack"></ul></div>
+              <div class="row"><button id="keep" class="primary" type="button">Save to cases</button><button id="copy" type="button">Copy report</button><button id="save" type="button">Save .txt</button></div>
+              <p class="muted" id="status" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view page" id="v-files" hidden>
+        <div class="intro"><h1>Check a file without opening it</h1><p>Received a "receipt" or "wedding invite" as a file? We identify its real type from its contents. For an APK, we also read the permissions it asks for. For a ZIP, we list any programs hidden inside.</p></div>
+        <label class="drop" id="drop" for="file"><strong>Choose a file</strong><span>or drag it here, up to 200 MB</span></label>
+        <input id="file" type="file" class="vh">
+        <div id="fileout" aria-live="polite"></div>
+      </section>
+
+      <section class="view page" id="v-case-list" hidden>
+        <div class="intro"><h1>Cases</h1><p>Cases are stored only in this browser. Anyone who uses this browser can see them.</p></div>
+        <div class="row"><span class="muted" id="case-count"></span><button id="exp-csv" type="button">Export CSV</button><button id="exp-stix" type="button">Export STIX 2.1</button><button id="wipe" type="button">Delete all</button></div>
+        <div class="cases" id="cases"></div>
+        <h2>Linked campaigns</h2>
+        <p class="muted">Cases are grouped when they share a domain, IP, username, phone number or file. Cloudflare IPs and link shorteners are ignored because thousands of sites share them.</p>
+        <div class="groups" id="camp-all"></div>
+      </section>
+
+      <section class="view page" id="v-ioc" hidden>
+        <div class="intro"><h1>Extract IOCs</h1><p>Paste a chat, log or report. We pull out links, domains, IPs, emails, hashes, usernames, phone numbers and wallets, then disable the links so they are safe to share.</p></div>
+        <div class="two">
+          <div class="stack"><label for="ioc-in">Text</label><textarea id="ioc-in" rows="12" maxlength="200000" spellcheck="false"></textarea><div class="row"><button id="ioc-go" class="primary" type="button">Extract IOCs</button><button id="ioc-copy" type="button" hidden>Copy list</button></div></div>
+          <div class="card stack" id="ioc-out" aria-live="polite"><p class="muted">The list will appear here.</p></div>
+        </div>
+      </section>
+
+      <section class="view page" id="v-practice" hidden>
+        <div class="intro"><h1>Scam or safe?</h1><p>Six messages. Make your guess before you see the reason.</p></div>
+        <div class="quiz" id="quiz"></div>
+      </section>
+
+      <section class="view page" id="v-emergency" hidden>
+        <div class="intro"><h1>Been scammed? Choose your situation</h1></div>
+        <div class="choices" id="choices" role="group" aria-label="Your situation"></div>
+        <div id="steps" class="card" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer>Independent project by saki1k0. Not affiliated with Telegram, NSRC or any bank.</footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="engine.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="apk.js"></script>
+<script src="cases.js"></script>
+<script src="ui.js"></script>
+<script src="land.js"></script>
+<script src="globe.js"></script>
+<script src="app.js"></script>
+<script src="dashboard.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>

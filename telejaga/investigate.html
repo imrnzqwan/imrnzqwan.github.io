@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Investigate the infrastructure behind a scam link: domain age, registrar, hosting and where to report it.">
+<meta name="color-scheme" content="dark">
+<title>Investigate a domain: TeleJaga</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="index.html#dashboard" aria-label="TeleJaga, dashboard"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="l1" d="M8 3h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H14l-7 5v-5.200A6 6 0 0 1 2 19V9a6 6 0 0 1 6-6z"/><path class="l2" d="M9 11h14M9 17h8M20 18.500l4-3"/></svg></a>
+    <nav aria-label="Main menu">
+      <a data-nav="dashboard" href="index.html#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Dashboard</span></a>
+      <a data-nav="messages" href="index.html#messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg><span>Messages</span></a>
+      <a data-nav="files" href="index.html#files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h4"/></svg><span>Files</span></a>
+      <a data-nav="investigate" href="investigate.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Investigate</span></a>
+      <a data-nav="case-list" href="index.html#case-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3zM3 11h18"/></svg><span>Cases</span></a>
+      <a data-nav="ioc" href="index.html#ioc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><span>IOC</span></a>
+      <a data-nav="practice" href="index.html#practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5"/></svg><span>Practice</span></a>
+      <a data-nav="emergency" href="index.html#emergency" class="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 17H3zM12 10v4M12 17v.5"/></svg><span>Need help?</span></a>
+    </nav>
+  </aside>
+  <div class="body">
+    <header class="bar"><strong>TeleJaga</strong><div class="tools"><a class="btn" href="index.html#tutorial">Tutorial</a><button id="full" type="button" hidden>Full screen</button></div></header>
+    <main>
+      <section class="page">
+        <div class="intro"><h1>Investigate a domain</h1><p>Find out when a domain was registered, who its registrar and host are, and where to report it for takedown.</p></div>
+        <div class="stack">
+          <label for="target">Domain, link or IP address</label>
+          <div class="row search"><input id="target" type="text" maxlength="2000" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example-scam.top"><button id="go" class="primary" type="button">Investigate</button></div>
+          <p class="muted">This page uses the internet. It sends only the domain name or IP address to Google DNS and public registries (RDAP). It does not open the scam site.</p>
+          <p id="status" role="status"></p>
+        </div>
+
+        <div id="out" class="stack wide" hidden>
+          <div class="row spread"><h2 id="title"></h2><button id="keep" class="primary" type="button">Save to cases</button></div>
+          <div class="two">
+            <dl id="facts" class="card facts"></dl>
+            <div class="stack">
+              <div id="notes" class="stack"></div>
+              <div class="card stack"><h3>Continue investigating</h3><p class="muted">These links open outside services and share the domain name with them.</p><div class="pivots" id="pivots"></div></div>
+            </div>
+          </div>
+          <div class="card stack"><h3>Takedown report</h3><p class="muted" id="sendto"></p><label class="vh" for="mail">Report text</label><textarea id="mail" rows="12" spellcheck="false"></textarea><div class="row"><button id="copy" type="button">Copy report</button><span class="muted" id="copied" role="status"></span></div></div>
+        </div>
+
+        <div class="stack wide">
+          <h2>Find lookalike domains</h2>
+          <p class="muted">Enter a legitimate domain. We generate up to 60 names that are easy to misread and check which ones are live in DNS.</p>
+          <label for="brand">Legitimate domain</label>
+          <div class="row search"><input id="brand" type="text" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="telegram.org"><button id="scan" type="button">Find lookalikes</button></div>
+          <p id="scan-status" role="status"></p>
+          <div class="cases" id="fakes"></div>
+        </div>
+
+        <div class="two notes-end">
+          <div class="stack"><h2>Why is there no attacker name?</h2><p>Telegram does not reveal users' numbers, IP addresses or locations, and registrars usually hide domain owners. Only the authorities can request that data.</p></div>
+          <div class="stack"><h2>Read the results carefully</h2><p>The hosting country is not the attacker's country, and thousands of sites can share one IP. Use this information to file reports, not to accuse someone or attack back.</p></div>
+        </div>
+      </section>
+    </main>
+    <footer>Independent project by saki1k0. Not affiliated with Telegram, NSRC or any bank.</footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="engine.js"></script>
+<script src="cases.js"></script>
+<script src="intel.js"></script>
+<script src="ui.js"></script>
+<script src="investigate.js"></script>
+</body>
+</html>

@@ -172,6 +172,7 @@ button{font:inherit;color:inherit}
 .xd-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .xd-tags li{border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 .xd-go{display:inline-flex;align-items:center;gap:14px;margin-top:28px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.xd-go[hidden]{display:none}
 .xd-go:hover .la{transform:translateX(6px)}
 .xd-term{border:1px solid var(--line);background:rgb(0 0 0/.45);border-radius:8px;overflow:hidden}
 .xd-term .tbody{min-height:200px;font-size:13px}

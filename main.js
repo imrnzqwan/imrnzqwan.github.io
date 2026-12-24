@@ -146,37 +146,30 @@ function runIntro() {
   return done;
 }
 const introDone = runIntro();
-/* ---------------- content (from the old portfolio) ---------------- */
+/* ---------------- content ---------------- */
+// Terminal lines are shortened from real results of each project. Leave href out while a project has no public page.
 const GH = 'https://github.com/imrnzqwan';
 const LAB = [
-  { title: 'AutoRecon Framework', kind: 'Featured · Tool', tags: ['Python', 'Nmap', 'Bash', 'Docker'], href: GH, go: 'View on GitHub',
-    desc: 'Automated reconnaissance and enumeration that chains Nmap, Gobuster and Nikto into one workflow for CTF and pentest environments.',
-    file: 'autorecon.py', hue: '#5a0f1c',
-    term: [['d', '$ ./autorecon 10.10.11.42'], ['g', '[+] nmap      22,80,443 open'], ['g', '[+] gobuster  /admin /backup /api'], ['r', '[!] nikto     3 findings'], ['d', '[*] report -> ./out/10.10.11.42.md']] },
-  { title: 'PhishDetect ML', kind: 'Machine learning', tags: ['Python', 'scikit-learn', 'NLP'], href: GH, go: 'View on GitHub',
-    desc: 'A phishing URL detector reaching 97.3% accuracy, trained on 50,000+ URLs with feature engineering and Random Forest classification.',
+  { title: 'TeleJaga', kind: 'Featured · Web app', tags: ['JavaScript', 'Phishing', 'MITRE ATT&CK', 'STIX 2.1'], href: 'telejaga/index.html', go: 'Open the app', same: true,
+    desc: 'Checks suspicious Telegram messages, links, QR codes and APK files inside the browser, then investigates the domain and links related cases. Tested on 5,485 reported scam texts: it flags 40%, and the site says so.',
+    file: 'telejaga', hue: '#5a0f1c',
+    term: [['d', '> Scan QR ni dapat RM300, sedekah sikit'], ['d', '  bantuan-tng[.]inst-my[.]example/claim'], ['r', 'High risk. Do not click or reply.'], ['r', '- Combines bait with an outside link'], ['g', 'T1566.002 Spearphishing Link']] },
+  { title: 'AutoRecon Framework', kind: 'Recon tool', tags: ['Python', 'Nmap', 'Gobuster', 'Nikto', 'Docker'], href: GH + '/autorecon', go: 'View on GitHub',
+    desc: 'One command that chains Nmap, Gobuster and Nikto into a single report for CTFs and authorised tests. It refuses public targets without confirmation and comes with its own isolated Docker lab.',
+    file: 'autorecon.py', hue: '#3d0d15',
+    term: [['d', '$ python3 autorecon.py target.lab.test'], ['g', '[+] open: 80'], ['g', '    80/tcp  http  Apache httpd 2.2.8'], ['r', '[+] 6 paths, 13 nikto findings'], ['d', '[*] report: out/target.lab.test/report.md']] },
+  { title: 'PhishDetect ML', kind: 'Machine learning', tags: ['Python', 'scikit-learn', 'Text classification'], href: GH + '/phishdetect-ml', go: 'View on GitHub',
+    desc: 'Scores a URL for phishing without opening it. Trained on 140,891 URLs and 86% accurate on a dataset it never saw, after removing the shortcuts that let one simple rule score 99.6% on a popular benchmark.',
     file: 'detect.py', hue: '#6b1230',
-    term: [['d', '$ python detect.py urls.txt'], ['r', 'paypa1-login.xyz     PHISH  0.98'], ['g', 'github.com           SAFE   0.01'], ['r', 'secure-bank.co.in    PHISH  0.91'], ['d', 'accuracy: 97.3%']] },
-  { title: 'Network Packet Analyzer', kind: 'Research', tags: ['Python', 'Scapy', 'Flask', 'WebSocket'], href: GH, go: 'View on GitHub',
-    desc: 'Real-time packet capture and analysis with anomaly detection for encrypted traffic, a live topology view and alerts for suspicious patterns.',
-    file: 'sniff.py', hue: '#3d0d15',
-    term: [['d', '$ sudo ./sniff -i eth0'], ['g', 'TLS  192.168.1.12 > 104.16.8.1'], ['g', 'DNS  192.168.1.12 > 1.1.1.1'], ['r', '[!] anomaly: beacon every 60s'], ['d', 'dashboard on http://localhost:5000']] },
-  { title: 'CryptoSolver Toolkit', kind: 'CTF tool', tags: ['Python', 'PyCryptodome', 'CLI'], href: GH, go: 'View on GitHub',
-    desc: 'Encode and decode RSA, AES and classical ciphers with frequency analysis. Built for CTF crypto challenges with a clean CLI.',
-    file: 'cryptosolve', hue: '#7a1626',
-    term: [['d', '$ cryptosolve rsa -n n.txt -e 65537'], ['g', '[+] n is small, factoring...'], ['g', '[+] p, q found'], ['g', '[+] d computed'], ['r', 'flag{sm4ll_n_b1g_tr0ubl3}']] },
-  { title: 'PicoCTF 2024', kind: 'CTF writeups · Top 10%', tags: ['Web', 'Crypto', 'Forensics', 'Pwn'], href: 'writeups/picoctf-2024.html', go: 'Read the writeups', same: true,
-    desc: 'Solved 35+ challenges across Web, Crypto, Forensics and Binary Exploitation for 4,200 points.',
-    file: 'picoctf-2024.md', hue: '#4a0c18',
-    term: [['d', '$ cat scoreboard.txt'], ['g', 'points     4,200'], ['g', 'solved     35+'], ['r', 'rank       top 10%'], ['d', '$ ls writeups/  ->  web crypto forensics pwn']] },
-  { title: 'NahamCon CTF', kind: 'CTF writeups · Finalist', tags: ['OSINT', 'Web'], href: 'writeups/nahamcon-2024.html', go: 'Read the writeups', same: true,
-    desc: 'Played in a team of 4, focusing on OSINT and web exploitation challenges, for 2,800 points.',
-    file: 'nahamcon.md', hue: '#61101f',
-    term: [['d', '$ whois team'], ['g', 'members    4'], ['g', 'focus      osint, web'], ['r', 'result     finalist'], ['d', 'points     2,800']] },
-  { title: 'CTFtime events', kind: 'CTF writeups · 12+ events', tags: ['Pwn', 'Reverse engineering'], href: 'writeups/ctftime-2023.html', go: 'Read the writeups', same: true,
-    desc: 'Took part in 12+ events on CTFtime, building experience in Pwn and Reverse Engineering.',
-    file: 'ctftime.md', hue: '#350a12',
-    term: [['d', '$ ctftime --profile'], ['g', 'events     12+'], ['g', 'rating     127'], ['d', 'focus      pwn, reversing']] },
+    term: [['d', '$ python detect.py -f urls.txt'], ['g', 'KNOWN   maybank2u[.]com[.]my'], ['r', 'PHISH   telegram-verify[.]example/login'], ['g', 'LOW     en[.]wikipedia[.]org/wiki/Malaysia'], ['d', 'unseen dataset: 86.0% accuracy']] },
+];
+const CTF_EVENTS = [
+  { title: 'PicoCTF 2024', kind: 'CTF writeups · Top 10%', href: 'writeups/picoctf-2024.html',
+    desc: 'Solved 35+ challenges across Web, Crypto, Forensics and Binary Exploitation for 4,200 points.' },
+  { title: 'NahamCon CTF', kind: 'CTF writeups · Finalist', href: 'writeups/nahamcon-2024.html',
+    desc: 'Played in a team of 4, focusing on OSINT and web exploitation challenges, for 2,800 points.' },
+  { title: 'CTFtime events', kind: 'CTF writeups · 12+ events', href: 'writeups/ctftime-2023.html',
+    desc: 'Took part in 12+ events on CTFtime, building experience in Pwn and Reverse Engineering.' },
 ];
 const SKILLS = ['Penetration Testing', 'Web App Security', 'Network Exploitation', 'Reverse Engineering', 'Cryptography', 'OSINT', 'Digital Forensics',
   'Metasploit', 'Burp Suite', 'Wireshark', 'Nmap', 'Ghidra', 'Python', 'Bash', 'C / C++', 'JavaScript', 'Kali Linux', 'Docker', 'OWASP Top 10'];
@@ -187,7 +180,7 @@ const STEPS = [
   ['Escalate', 'Move from user to root and see how far it reaches.', '<path d="M12 19V5M6 11l6-6 6 6"/>'],
   ['Report', 'Write it up clearly so it gets fixed, and share the lesson.', '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'],
 ];
-const CTFS = LAB.filter(x => x.same).map((x, i) => ({ yr: ['2024', '2024', '2023'][i], ...x }));
+const CTFS = CTF_EVENTS.map((x, i) => ({ yr: ['2024', '2024', '2023'][i], ...x }));
 const PLATFORMS = [
   ['TryHackMe', 'Top 5% global ranking', 90],
   ['HackTheBox', 'Pro Hacker rank, 20+ machines', 75],
@@ -212,7 +205,7 @@ $('#yr').textContent = new Date().getFullYear();
 /* ---------------- project lab: genre strip explorer ---------------- */
 const HEIGHTS = [70, 78, 73, 80, 74, 69, 76], OFFS = [0, 14, 28, 12, 0, 26, 10];
 const strips = $('#strips'), side = $('#xside'), explorer = $('#explorer'), detail = $('#xdetail');
-$('#xcount').textContent = `${LAB.length} entries`;
+$('#xcount').textContent = `${LAB.length} projects`;
 strips.innerHTML = LAB.map((p, i) => `
   <button class="strip" type="button" role="listitem" data-i="${i}" aria-label="Open ${p.title}">
     <span class="art"></span>
@@ -264,7 +257,7 @@ function openItem(i) {
   const p = LAB[i], s = stripEls[i]; lastStrip = s;
   $('#xdNum').textContent = pad(i); $('#xdKind').textContent = p.kind; $('#xdTitle').textContent = p.title; $('#xdDesc').textContent = p.desc;
   $('#xdTags').innerHTML = p.tags.map(t => `<li>${t}</li>`).join('');
-  const go = $('#xdGo'); go.href = p.href; go.target = p.same ? '_self' : '_blank'; $('#xdGoTxt').textContent = p.go;
+  const go = $('#xdGo'); go.hidden = !p.href; if (p.href) go.href = p.href; go.target = p.same ? '_self' : '_blank'; $('#xdGoTxt').textContent = p.go;
   $('#xdFile').textContent = p.file;
   detail.hidden = false; detail.scrollTop = 0;
   typeTerm(p);
