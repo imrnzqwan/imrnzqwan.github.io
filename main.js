@@ -164,12 +164,10 @@ const LAB = [
     term: [['d', '$ python detect.py -f urls.txt'], ['g', 'KNOWN   maybank2u[.]com[.]my'], ['r', 'PHISH   telegram-verify[.]example/login'], ['g', 'LOW     en[.]wikipedia[.]org/wiki/Malaysia'], ['d', 'unseen dataset: 86.0% accuracy']] },
 ];
 const CTF_EVENTS = [
-  { title: 'PicoCTF 2024', kind: 'CTF writeups · Top 10%', href: 'writeups/picoctf-2024.html',
-    desc: 'Solved 35+ challenges across Web, Crypto, Forensics and Binary Exploitation for 4,200 points.' },
-  { title: 'NahamCon CTF', kind: 'CTF writeups · Finalist', href: 'writeups/nahamcon-2024.html',
-    desc: 'Played in a team of 4, focusing on OSINT and web exploitation challenges, for 2,800 points.' },
-  { title: 'CTFtime events', kind: 'CTF writeups · 12+ events', href: 'writeups/ctftime-2023.html',
-    desc: 'Took part in 12+ events on CTFtime, building experience in Pwn and Reverse Engineering.' },
+  ['Finalist', 'Taming CTF 2026'],
+  ['Top 4', 'Clicq CTF'],
+  ['Top 34', 'Hack@10 CTF', 'Preliminary round'],
+  ['Active', 'Hack The Box player'],
 ];
 const SKILLS = ['Penetration Testing', 'Web App Security', 'Network Exploitation', 'Reverse Engineering', 'Cryptography', 'OSINT', 'Digital Forensics',
   'Metasploit', 'Burp Suite', 'Wireshark', 'Nmap', 'Ghidra', 'Python', 'Bash', 'C / C++', 'JavaScript', 'Kali Linux', 'Docker', 'OWASP Top 10'];
@@ -180,13 +178,11 @@ const STEPS = [
   ['Escalate', 'Move from user to root and see how far it reaches.', '<path d="M12 19V5M6 11l6-6 6 6"/>'],
   ['Report', 'Write it up clearly so it gets fixed, and share the lesson.', '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'],
 ];
-const CTFS = CTF_EVENTS.map((x, i) => ({ yr: ['2024', '2024', '2023'][i], ...x }));
-const PLATFORMS = [
-  ['Certified Red Team Analyst (CRTA)', 'CyberWarFare Labs, Nov 2026', 100, 'certs/crta.webp'],
-  ['TryHackMe', 'Top 5% global ranking', 90],
-  ['HackTheBox', 'Pro Hacker rank, 20+ machines', 75],
-  ['Google Cybersecurity Certificate', 'Coursera, 2024', 100],
-  ['CompTIA Security+', 'In progress', 55],
+const CERTS = [
+  ['Certified Red Team Analyst (CRTA)', 'CyberWarFare Labs, Nov 2026', 'certs/crta.webp'],
+  ['Network Penetration Tester Course', '0day Academy'],
+  ['Social Engineering and Phishing Course', '0day Academy'],
+  ['Cisco Certified Network Associate (CCNA) 1', 'Cisco'],
 ];
 
 const ICON = p => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -194,13 +190,10 @@ const pad = i => String(i + 1).padStart(2, '0');
 $('#pills').innerHTML = SKILLS.map(s => `<li>${s}</li>`).join('');
 $('#steps').innerHTML = STEPS.map(([t, d, p], i) => `
   <li><span class="n">${pad(i)}</span><span class="ring">${ICON(p)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
-$('#tl').innerHTML = CTFS.map(c => `
-  <li><a href="${c.href}"><span class="yr">${c.yr}</span>
-    <div><h3>${c.title}<span class="badge">${c.kind.split('· ')[1] || ''}</span></h3><p>${c.desc}</p></div>
-    <span class="go">Writeups <svg><use href="#arr"/></svg></span></a></li>`).join('');
-$('#plat').innerHTML = PLATFORMS.map(([n, d, w, cert]) => `
-  <li><div class="row"><h3>${n}</h3><span>${d}</span></div>${cert ? `<a class="cert" href="${cert}" target="_blank" rel="noopener">View certificate</a>` : ''}<div class="bar"><b data-w="${w}"></b></div></li>`).join('');
-document.querySelectorAll('.plat .bar b').forEach(b => b.style.setProperty('--w', b.dataset.w + '%'));
+$('#tl').innerHTML = CTF_EVENTS.map(([rank, name, note]) => `
+  <li><div class="ev"><span class="yr">${rank}</span><div><h3>${name}</h3>${note ? `<p>${note}</p>` : ''}</div></div></li>`).join('');
+$('#plat').innerHTML = CERTS.map(([n, d, cert]) => `
+  <li><div class="row"><h3>${n}</h3><span>${d}</span></div>${cert ? `<a class="cert" href="${cert}" target="_blank" rel="noopener">View certificate</a>` : ''}</li>`).join('');
 $('#yr').textContent = new Date().getFullYear();
 
 /* ---------------- project lab: genre strip explorer ---------------- */
@@ -409,8 +402,6 @@ if (hasGsap()) {
   gsap.fromTo(stripEls, { clipPath: 'inset(100% 0% 0% 0%)', y: 30 },
     { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.06, clearProps: 'clipPath,transform',
       scrollTrigger: { trigger: '#explorer', start: 'top 70%', once: true } });
-  gsap.utils.toArray('.plat .bar b').forEach(b => gsap.from(b, { width: 0, duration: 1.1, ease: 'power2.out',
-    scrollTrigger: { trigger: b, start: 'top 90%', once: true } }));
 
   document.querySelectorAll('[data-count]').forEach(el => {
     const n = +el.dataset.count, suf = el.dataset.suffix || '', o = { v: 0 };

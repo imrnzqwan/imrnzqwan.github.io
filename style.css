@@ -205,24 +205,16 @@ button{font:inherit;color:inherit}
 
 /* ---------- CTF ---------- */
 .ctf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
-.tl li a{display:grid;grid-template-columns:90px 1fr auto;gap:20px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
-.tl li:last-child a{border-bottom:1px solid var(--line)}
+.tl .ev{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.tl li:last-child .ev{border-bottom:1px solid var(--line)}
 .tl .yr{font:400 32px/1 var(--disp);color:var(--hot)}
 .tl h3{font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-.tl .badge{font:600 10px/1 var(--ui);text-transform:uppercase;letter-spacing:.08em;color:var(--hot);border:1px solid var(--hot);border-radius:99px;padding:3px 8px;margin-left:8px;vertical-align:2px}
 .tl p{color:var(--mut);font-size:13px;margin-top:4px}
-.tl .pts{font:500 11px/1 var(--mono);color:#e6dcdc;margin-top:10px}
-.tl .go{font-size:11px;text-transform:uppercase;letter-spacing:.08em;display:flex;gap:8px;align-items:center;white-space:nowrap;margin-top:6px}
-.tl .go svg{width:18px;height:18px;transition:transform var(--ease)}
-.tl a:hover .go svg{transform:translateX(6px);color:var(--hot)}
-.tl a:hover h3{color:var(--hot)}
 .plat li{display:grid;gap:8px;padding:16px 18px;background:var(--surf);border:1px solid var(--line);border-radius:6px;margin-bottom:12px;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
 .plat .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .plat h3{font-size:14px;font-weight:600}
 .plat span{font-size:12px;color:var(--mut);text-align:right}
 .plat .cert{justify-self:start;font-size:12px;color:var(--hot);text-decoration:underline;text-underline-offset:3px}
-.plat .bar{height:3px;background:rgb(255 255 255/.12);border-radius:2px;overflow:hidden}
-.plat .bar b{display:block;height:100%;background:var(--hot);width:var(--w)}
 
 /* ---------- contact ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
@@ -275,8 +267,7 @@ button{font:inherit;color:inherit}
   .shead{flex-wrap:wrap}
   .shead i{display:none}
   .more{margin-left:auto}
-  .tl li a{grid-template-columns:64px 1fr}
-  .tl .go{grid-column:2}
+  .tl .ev{grid-template-columns:104px 1fr}
   /* lab becomes a swipeable strip row */
   .explorer{height:auto;min-height:0;display:block}
   .explorer::before,.explorer::after,.xside,.xinfo{display:none}
@@ -323,7 +314,6 @@ button{font:inherit;color:inherit}
 .xd-tags li,.pills li{border-radius:999px}
 .plat li{border-radius:16px}
 .colC{border-radius:24px}
-.tl .badge{border-radius:999px}
 .hint{border-radius:999px}
 .tbar{border-radius:16px 16px 0 0}
 
