@@ -150,8 +150,8 @@ const introDone = runIntro();
 // Terminal lines are shortened from real results of each project. Leave href out while a project has no public page.
 const GH = 'https://github.com/imrnzqwan';
 const LAB = [
-  { title: 'TeleJaga', kind: 'Featured · Web app', tags: ['JavaScript', 'Phishing', 'MITRE ATT&CK', 'STIX 2.1'], href: 'telejaga/index.html', go: 'Open the app', same: true,
-    desc: 'Checks suspicious Telegram messages, links, QR codes and APK files inside the browser, then investigates the domain and links related cases. Tested on 5,485 reported scam texts: it flags 40%, and the site says so.',
+  { title: 'TeleJaga', kind: 'Featured · Web app', tags: ['JavaScript', 'Phishing', 'MITRE ATT&CK', 'STIX 2.1'], href: GH + '/telejaga', go: 'View on GitHub',
+    desc: 'Checks suspicious Telegram messages, links, QR codes and APK files inside the browser, then investigates the domain and links related cases. Tested on 5,485 reported scam texts: it flags 40%, and the tool says so.',
     file: 'telejaga', hue: '#5a0f1c',
     term: [['d', '> Scan QR ni dapat RM300, sedekah sikit'], ['d', '  bantuan-tng[.]inst-my[.]example/claim'], ['r', 'High risk. Do not click or reply.'], ['r', '- Combines bait with an outside link'], ['g', 'T1566.002 Spearphishing Link']] },
   { title: 'AutoRecon Framework', kind: 'Recon tool', tags: ['Python', 'Nmap', 'Gobuster', 'Nikto', 'Docker'], href: GH + '/autorecon', go: 'View on GitHub',
