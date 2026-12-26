@@ -20,13 +20,6 @@
 <body id="top">
 <div class="bgfx" aria-hidden="true"></div>
 <div class="opener" id="intro">
-  <svg class="sprite" width="0" height="0"><defs>
-    <pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.1" fill="#3CD13C"/></pattern>
-    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#F2E14A"/><circle cx="9" cy="9" r="1.6" fill="#3FD6E8"/></pattern>
-    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="9" fill="#3CD13C"/></pattern>
-    <pattern id="stripes" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#3A3FF0"/></pattern>
-    <linearGradient id="marble" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="170" y2="230"><stop offset="0" stop-color="#E85BE6"/><stop offset=".55" stop-color="#B04BE8"/><stop offset="1" stop-color="#F7A8F0"/></linearGradient>
-  </defs></svg>
   <div class="i-gate" id="iGate">
     <p class="i-press"><span class="k-key">Press any key to start</span><span class="k-tap">Tap anywhere to start</span></p>
     <p class="i-hint"><i></i><i></i><i></i><i></i>Sound on &middot; best with headphones</p>
@@ -36,7 +29,6 @@
   <p class="i-label" aria-hidden="true">Entering the multiverse</p>
   <button class="i-skip" id="iSkip" type="button">Skip intro</button>
 </div>
-<div class="cursor" id="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"></i></div>
 <svg class="sprite" width="0" height="0" aria-hidden="true">
   <defs>
     <symbol id="star" viewBox="0 0 24 24"><path d="M12 0c1 8 3.8 11 12 12-8.2 1-11 4-12 12-1-8-3.8-11-12-12 8.2-1 11-4 12-12z" fill="currentColor"/></symbol>
@@ -46,15 +38,18 @@
     <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
     <symbol id="gh" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" fill="currentColor"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.500 14-1.500 8 5-3 5 3-1.500-8"/></g></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><rect x="14" y="14" width="7" height="7" rx="1.500"/></g></symbol>
     <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <!-- Floating transparent navigation -->
 <header class="nav" id="nav">
   <a class="logo" href="#top">saki1k0</a>
   <nav class="links" id="menu" aria-label="Main">
-    <a href="#top">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#ctf">CTF</a><a href="#contact">Contact</a>
+    <i class="navpill" aria-hidden="true"></i><a href="#top">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#ctf">Results</a><a href="#method">Method</a><a href="#contact">Contact</a>
   </nav>
   <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Play background music"><i></i><i></i><i></i><i></i><span>Sound</span></button>
   <a class="navcta" href="#contact">Open to internships <svg class="star spin"><use href="#star"/></svg></a>
@@ -67,104 +62,90 @@
   <div class="word" aria-hidden="true"><span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span></div>
   <div class="glow" aria-hidden="true"></div>
 
-  <!-- Behind The Mask: hacker layer underneath, real face revealed through a lens -->
   <div class="stage" id="stage">
-    <img class="layer masked" src="hero-suit.webp" width="552" height="1100" alt="saki1k0 in a dark suit and tie, arms crossed">
-    <img class="layer real" src="hero-spidey.webp" width="552" height="1100" alt="The same pose in a red and blue Spider-Man suit">
-    <div class="lens" aria-hidden="true"><i></i><span>spidey sense</span></div>
+    <img class="layer" src="hero-suit.webp" width="1000" height="2000" alt="Imran in a dark suit and tie, arms crossed">
   </div>
-  <span class="scrolldown" aria-hidden="true">Scroll to explore</span>
-  <p class="hint" id="hint"><span class="dot"></span><span id="hintTxt">Hover to find the hero behind the suit</span></p>
 
   <div class="hgrid">
     <div class="intro">
-      <p class="script">Hello, I'm</p>
-      <h1 class="name"><span class="line"><span>Imran</span></span></h1>
-      <p class="title">Cybersecurity student &amp; aspiring security researcher</p>
+      <h1 class="name" aria-label="Hello, I'm Imran Zaqwan"><span class="line"><span class="hi">Hello, I'm</span></span> <span class="line"><span class="me" data-text="`IMRAN ZAQWAN">`IMRAN ZAQWAN</span></span></h1>
       <p class="bio">A cybersecurity student with a relentless curiosity for how systems break, and how to fix them. I hunt flags in CTFs, practise penetration testing and build security tools.</p>
-      <p class="world"><svg class="ic"><use href="#shield"/></svg>Ethical hacker · CTF player</p>
+      <p class="acts"><a class="pbtn is-main" href="#contact"><svg class="ic"><use href="#mail"/></svg>Contact</a><a class="pbtn" href="#projects"><svg class="ic"><use href="#grid"/></svg>View projects</a></p>
     </div>
-    <aside class="side">
-      <div class="tag"><span class="ring"><svg class="star spin"><use href="#star"/></svg></span><p>Breaking systems to make them safer.</p></div>
-      <ul class="stats">
-        <li><b data-count="3">3</b><span>CTF competitions</span></li>
-        <li><b data-count="3">3</b><span>Projects built</span></li>
-        <li><b data-count="4">4</b><span>Certifications &amp; courses</span></li>
-      </ul>
-    </aside>
   </div>
+  <p class="stamp"><span>Ethical hacker</span>Cyber<br>security</p>
+  <a class="mouse" href="#about"><i></i><span>Scroll down</span></a>
+</section>
+
+<!-- ABOUT -->
+<section class="wrap sec about reveal" id="about" aria-labelledby="at">
+  <div class="a-pic"><img src="about.webp" width="1000" height="1461" alt="Imran in a dark suit, looking at the camera" loading="lazy"></div>
+  <div class="a-text">
+    <h2 id="at" class="a-title">About <span>me.</span></h2>
+    <p class="a-lead">Computer Science student focused on information security. I like the whole path: mapping a target, finding the weak spot, then writing it up clearly enough that someone can fix it.</p>
+    <ul class="tiles" id="tiles"></ul>
+    <ul class="stats">
+      <li><b data-count="3">3</b><span>CTF placements</span></li>
+      <li><b data-count="3">3</b><span>Projects built</span></li>
+      <li><b data-count="4">4</b><span>Certifications &amp; courses</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="wrap sec reveal" id="skills" aria-labelledby="st">
+  <p class="eye">// Skills</p>
+  <h2 id="st" class="h">Skills &amp; toolkit</h2>
+  <ul class="groups" id="groups"></ul>
 </section>
 
 <!-- PROJECTS -->
 <section class="wrap sec reveal" id="projects" aria-labelledby="pt">
-  <div class="shead"><h2 id="pt">Selected projects</h2><i></i><a href="https://github.com/imrnzqwan" class="more" target="_blank" rel="noopener noreferrer">View all on GitHub <svg class="la"><use href="#arrow"/></svg></a></div>
-  <div class="explorer" id="explorer">
-    <div class="xbar"><span class="xpath">~/saki1k0/lab</span><b class="xlogo">saki1k0<span>.</span>lab</b><span class="xcount" id="xcount"></span></div>
-    <nav class="xside" id="xside" aria-label="Projects index"></nav>
-    <div class="strips" id="strips" role="list"></div>
-    <aside class="xinfo" id="xinfo" aria-live="polite"><span class="xi-k" id="xiK">Now previewing</span><b class="xi-t" id="xiT">Pick a strip</b><p class="xi-d" id="xiD">Hover a strip to preview a project, then click to open it.</p></aside>
-    <p class="xhint">Hover to preview &middot; click to open</p>
-    <div class="xdetail" id="xdetail" hidden>
-      <button class="xback" id="xback" type="button"><svg class="ic"><use href="#arr"/></svg>Back to lab</button>
-      <div class="xd-grid">
-        <div class="xd-text">
-          <span class="xd-num" id="xdNum"></span>
-          <p class="xd-kind" id="xdKind"></p>
-          <h3 class="xd-title" id="xdTitle"></h3>
-          <p class="xd-desc" id="xdDesc"></p>
-          <ul class="xd-tags" id="xdTags"></ul>
-          <a class="xd-go" id="xdGo" href="#" target="_blank" rel="noopener noreferrer"><span id="xdGoTxt">View on GitHub</span><svg class="la"><use href="#arrow"/></svg></a>
-        </div>
-        <div class="xd-term"><div class="tbar"><i></i><i></i><i></i><span id="xdFile"></span></div><pre class="tbody" id="xdTerm"></pre></div>
-      </div>
-    </div>
+  <p class="eye">// Projects</p>
+  <div class="hrow"><h2 id="pt" class="h">Featured projects</h2><a href="https://github.com/imrnzqwan" class="more" target="_blank" rel="noopener noreferrer">View all on GitHub <svg class="la"><use href="#arrow"/></svg></a></div>
+  <div class="acc" id="acc"></div>
+</section>
+
+<!-- RESULTS -->
+<section class="wrap sec results reveal" id="ctf" aria-labelledby="ctt">
+  <div>
+    <p class="eye">// Results</p>
+    <h2 id="ctt" class="h">CTF results</h2>
+    <ol class="ranks" id="tl"></ol>
+  </div>
+  <div>
+    <p class="eye">// Education</p>
+    <h2 class="h">Study &amp; certifications</h2>
+    <ol class="time" id="plat"></ol>
   </div>
 </section>
 
-<!-- SKILLS BAND -->
-<section class="wrap sec band3 reveal" id="skills" aria-label="Education, skills and methodology">
-  <div class="colA">
-    <h2 class="lbl">Education</h2>
-    <div class="edu"><span class="yr">Current</span><h3>Degree in Computer Science</h3><p>Focus on Information Security</p></div>
-    <div class="edu"><span class="yr">2026</span><h3>Certified Red Team Analyst (CRTA)</h3><p>CyberWarFare Labs</p></div>
-    <h2 class="lbl sk">Skills &amp; toolkit</h2>
-    <ul class="pills" id="pills"></ul>
-  </div>
-  <div class="colB">
-    <h2 class="lbl">How I hack</h2>
-    <ol class="steps" id="steps"></ol>
-  </div>
-  <div class="colC">
-    <span class="quote" aria-hidden="true">&ldquo;</span>
-    <blockquote>The quieter you become, the more you are able to hear.</blockquote>
-    <p class="src">Kali Linux motto</p>
-    <p class="sig">saki1k0</p>
-    <p class="cta">Let's make the internet safer together. <svg class="star spin"><use href="#star"/></svg></p>
-  </div>
-</section>
-
-<!-- CTF & CERTS -->
-<section class="wrap sec reveal" id="ctf" aria-labelledby="ctt">
-  <div class="shead"><h2 id="ctt">CTF &amp; certifications</h2><i></i></div>
-  <div class="ctf">
-    <ol class="tl" id="tl"></ol>
-    <ul class="plat" id="plat"></ul>
-  </div>
+<!-- METHOD -->
+<section class="wrap sec reveal" id="method" aria-labelledby="mt">
+  <p class="eye">// Method</p>
+  <h2 id="mt" class="h">How I hack</h2>
+  <ol class="cards" id="steps"></ol>
 </section>
 
 <!-- CONTACT -->
 <section class="wrap sec contact reveal" id="contact" aria-labelledby="ct">
   <div class="c-left">
-    <h2 id="ct" class="big">Let's work together <svg class="star spin"><use href="#star"/></svg></h2>
-    <p class="muted">Open to internships, CTF teams and security research collaborations. Drop me a message and I'll reply as soon as I can.</p>
-    <a class="rlink" href="mailto:imrnzqwan@gmail.com"><span class="ring red"><svg class="ic"><use href="#arr"/></svg></span>Open to internships</a>
+    <p class="eye">// Let's work together</p>
+    <h2 id="ct" class="h">Contact</h2>
+    <p class="muted">Open to internships, CTF teams and security research collaborations. Send a message and I'll reply as soon as I can.</p>
+    <ul class="ctiles">
+      <li class="is-wide"><a href="mailto:imrnzqwan@gmail.com"><svg class="ic"><use href="#mail"/></svg><span>Email<b>imrnzqwan@gmail.com</b></span></a></li>
+      <li><a href="https://github.com/imrnzqwan" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#gh"/></svg><span>GitHub<b>imrnzqwan</b></span></a></li>
+      <li><svg class="ic"><use href="#pin"/></svg><span>Location<b>Malaysia</b></span></li>
+    </ul>
   </div>
-  <ul class="crow">
-    <li><span class="ring red"><svg class="ic"><use href="#mail"/></svg></span><a href="mailto:imrnzqwan@gmail.com">imrnzqwan@gmail.com</a></li>
-    <li><span class="ring red"><svg class="ic"><use href="#gh"/></svg></span><a href="https://github.com/imrnzqwan" target="_blank" rel="noopener noreferrer">github.com/imrnzqwan</a></li>
-    <li><span class="ring red"><svg class="ic"><use href="#flag"/></svg></span><span>Hack The Box</span></li>
-    <li><span class="ring red"><svg class="ic"><use href="#pin"/></svg></span><span>Malaysia</span></li>
-  </ul>
+  <form class="cform" id="cform">
+    <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+    <label>Subject<input name="subject" maxlength="120" placeholder="Internship, CTF team, research"></label>
+    <label class="full">Your message<textarea name="message" rows="5" required maxlength="1500"></textarea></label>
+    <button class="pbtn is-main full" type="submit">Write the email <svg class="ic"><use href="#arr"/></svg></button>
+    <p class="full fnote" id="fnote" role="status">This opens your email app with the message filled in. Nothing is sent from this page.</p>
+  </form>
 </section>
 </main>
 
@@ -173,6 +154,7 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="sound.js" defer></script>
+<script src="smoke.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
